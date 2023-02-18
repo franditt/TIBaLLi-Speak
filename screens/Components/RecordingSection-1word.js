@@ -245,7 +245,7 @@ const RecordingSection1Word = (props) => {
     let updatedRecordings = [];
     const { sound, status } = await recording.createNewLoadedSoundAsync();
     const date = new Date();
-    updatedRecordings.push({
+    updatedRecordings[index] = {
       sound: sound,
       duration: getDurationFormatted(status.durationMillis),
       file: recording.getURI(),
@@ -254,7 +254,7 @@ const RecordingSection1Word = (props) => {
       categoryID: props.categoryID,
       wordID: props.wordID,
       wordName: props.wordValue,
-    });
+    };
     setRecordings(updatedRecordings);
     props.setRecorded(true);
   }

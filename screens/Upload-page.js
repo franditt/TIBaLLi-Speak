@@ -1,5 +1,6 @@
 import { Audio } from "expo-av";
 import Checkbox from "expo-checkbox";
+import * as MediaLibrary from "expo-media-library";
 import * as FileSystem from "expo-file-system";
 import { FontAwesome } from "@expo/vector-icons";
 import React, { useState, useEffect } from "react";
@@ -15,10 +16,16 @@ import {
 } from "react-native";
 import { EmptySelection } from "./Components/Modals/SubmitEmptySelection.js";
 import { CheckConnectionDefault } from "./Components/Modals/CheckConnectionDefault.js";
-import { SubmitCorrect1Word } from "./Components/Modals/SubmitCorrect1Word.js";
+import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
 
 const UploadPage = () => {
+  //Variables
+  const [deletedRecordingID, setDeletedRecordingID] = useState(null);
+  const [deletedRecordingFileName, setDeletedRecordingFileName] =
+    useState(null);
+
   //Modal ---------------------------------------------------------
+  //------------------EMPTY SELECTION RECORDING -------------------
   const [isModalEmptySelectionRecording, setisModalEmptySelectionRecording] =
     useState(false);
   const [chooseDataCorrectSubmit, setischooseDataCorrectSubmit] = useState();
@@ -28,10 +35,56 @@ const UploadPage = () => {
   };
 
   const setEmptyRecordingSelection = (data) => {
-    setischooseDataCorrectSubmit(data);
     if (data == "Okay") {
       changeModalEmptySelectionRecording(false);
     }
+  };
+
+  //---------------- CONNECTION DEFAULT RECORDING -------------------
+  const [isModalConnectionDefault, setisModalConnectionDefault] =
+    useState(false);
+  const [chooseDataConnectionDefault, setischooseDataConnectionDefault] =
+    useState();
+
+  const changeModalConnectionDefault = (bool) => {
+    setisModalConnectionDefault(bool);
+  };
+
+  const setModalConnectionDefault = (data) => {
+    if (data == "Okay") {
+      changeModalConnectionDefault(false);
+    }
+  };
+
+  //--------------------- DELETE RECORDING -----------------------
+  const [isModalDeleteRecording, setisModalDeleteRecording] = useState(false);
+  const [chooseDataDeleteRecording, setischooseDataDeleteRecording] =
+    useState();
+
+  const changeModalDeleteRecording = (bool) => {
+    setisModalDeleteRecording(bool);
+  };
+
+  async function checkSavePermission() {
+    const perm = await MediaLibrary.requestPermissionsAsync();
+    if (perm.status != "granted") {
+      return;
+    }
+  }
+
+  const setDataModalDeleteRecording = (message) => {
+    if (message == "Delete") {
+      changeModalDeleteRecording(false);
+      checkSavePermission();
+      deleteFromJSONFile("RecordingsPhone.json", deletedRecordingID);
+      deleteFile(deletedRecordingFileName);
+      //printDirectoryFiles("RecordingsTiballi");
+      //readJSONFile("RecordingsPhone.json");
+    } else if (message == "Cancel") {
+      changeModalDeleteRecording(false);
+    }
+    setDeletedRecordingID(null);
+    setDeletedRecordingFileName(null);
   };
 
   const [checked, setChecked] = useState([]);
@@ -47,12 +100,13 @@ const UploadPage = () => {
         let fileContent = await FileSystem.readAsStringAsync(fileUri);
         let jsonData = JSON.parse(fileContent);
         let audioFiles = Object.values(jsonData).map((item) => ({
-          name: item.ID,
+          ID: item.ID,
           date: item.date,
           time: item.time,
           category: item.wordName,
           sound: item.sound,
           file: item.fileURI,
+          fileName: item.fileName,
         }));
 
         setData(audioFiles);
@@ -72,11 +126,12 @@ const UploadPage = () => {
   };
 
   const handleDelete = (index) => {
-    console.log(`Deleting file: ${data[index].name}`);
+    setDeletedRecordingID(data[index].ID);
+    setDeletedRecordingFileName(data[index].fileName);
+    changeModalDeleteRecording(true);
   };
 
   const handlePlay = async (index, recordingUri, soundData) => {
-    console.log(`Playing file: ${data[index].name}`);
     const { sound } = await Audio.Sound.createAsync(
       { uri: recordingUri },
       { shouldPlay: false }
@@ -100,6 +155,63 @@ const UploadPage = () => {
   }, []);
 
   /*Usefull helpful function- DONT delete*/
+  async function deleteFile(fileName) {
+    const directoryPath = FileSystem.documentDirectory + "RecordingsTiballi";
+    const filePath = `${directoryPath}/${fileName}`;
+    const { exists } = await FileSystem.getInfoAsync(filePath);
+    if (exists) {
+      await FileSystem.deleteAsync(filePath);
+      console.log(`Deleted file: ${fileName}`);
+    } else {
+      console.log(`File: ${fileName} does not exist`);
+    }
+  }
+
+  /*Usefull helpful function- DONT delete*/
+  async function deleteFromJSONFile(fileName, id) {
+    const dirPath = `${FileSystem.documentDirectory}RecordingsTiballi/`;
+    const path = `${dirPath}/${fileName}`;
+    const pathJson = `${dirPath}/${fileName}`;
+    try {
+      let fileContents = {};
+      const fileData = await FileSystem.readAsStringAsync(path);
+      if (fileData) {
+        fileContents = JSON.parse(fileData);
+      }
+      /*if (fileContents[id]) {
+        delete fileContents[id];
+        await FileSystem.writeAsStringAsync(
+          pathJson,
+          JSON.stringify(fileContents),
+          {
+            encoding: FileSystem.EncodingType.UTF8,
+          }
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    }
+    console.log("ok");*/
+      const index = Object.keys(fileContents).find(
+        (key) => fileContents[key].ID === id
+      );
+      if (index) {
+        delete fileContents[index];
+        await FileSystem.writeAsStringAsync(
+          pathJson,
+          JSON.stringify(fileContents),
+          {
+            encoding: FileSystem.EncodingType.UTF8,
+          }
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    }
+    console.log("ok");
+  }
+
+  /*Usefull helpful function- DONT delete*/
   async function readJSONFile(fileName) {
     const path = `${FileSystem.documentDirectory}${
       "RecordingsTiballi/" + fileName
@@ -121,6 +233,7 @@ const UploadPage = () => {
       if (fileData) {
         fileContents = JSON.parse(fileData);
       }
+      console.log(fileContents);
     } catch (error) {
       console.log(error);
     }
@@ -140,16 +253,15 @@ const UploadPage = () => {
 
     if (!exists) {
       await FileSystem.makeDirectoryAsync(directoryPath);
-      console.log("Directory created");
     } else if (!isDirectory) {
       console.log(`A file with the name ${directoryName} already exists`);
     } else {
       const directoryContents = await FileSystem.readDirectoryAsync(
         directoryPath
       );
+      console.log(directoryContents);
     }
   }
-  //   console.log(checkedIndexes);
 
   return (
     <ScrollView>
@@ -180,6 +292,15 @@ const UploadPage = () => {
         </Text>
       </View>
       <View style={styles.container}>
+        {data.length == 0 && (
+          <View style={styles.textContainer}>
+            <View style={[styles.row, styles.emptyRowMessage]}>
+              <Text style={styles.emptyData}>
+                There are no voice recordings!
+              </Text>
+            </View>
+          </View>
+        )}
         {data.map((file, index) => (
           <View key={index} style={styles.rowContainer}>
             <View style={styles.row}>
@@ -191,7 +312,7 @@ const UploadPage = () => {
               />
               <View style={styles.textContainer}>
                 <View style={styles.nameAndDate}>
-                  <Text style={styles.fileName}>Recording {file.name}</Text>
+                  <Text style={styles.fileName}>Recording {file.ID}</Text>
                   <Text style={styles.date}>
                     {file.date} {file.time}
                   </Text>
@@ -270,11 +391,24 @@ const UploadPage = () => {
         visible={isModalEmptySelectionRecording}
         nRequestClose={() => changeModalEmptySelectionRecording(false)}
       >
-        <EmptySelection
+        <CheckConnectionDefault
           changeModalVisible={changeModalEmptySelectionRecording}
           setData={setEmptyRecordingSelection}
           headerText="Uploading error"
           descriptionText="WARNING: Please select all the recording files that you want to upload before clicking this button."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalDeleteRecording}
+        nRequestClose={() => changeModalDeleteRecording(false)}
+      >
+        <DeleteARecording
+          changeModalVisible={changeModalDeleteRecording}
+          setData={setDataModalDeleteRecording}
+          headerText="Remove Selected Recording"
+          descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
         />
       </Modal>
     </ScrollView>
@@ -344,6 +478,17 @@ const styles = StyleSheet.create({
   date: {
     fontSize: 14,
     color: "#666",
+  },
+  emptyData: {
+    fontSize: 14,
+    color: "#666",
+  },
+  emptyRowMessage: {
+    textAlign: "center",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 30,
+    marginTop: 20,
   },
   categoryContainer: {
     flex: 0.9,

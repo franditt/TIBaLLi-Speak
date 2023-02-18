@@ -169,54 +169,6 @@ const RecordingSectionManyWord = (props) => {
   }
 
   /*Usefull helpful function- DONT delete*/
-  async function deleteFile(fileName) {
-    const directoryPath = FileSystem.documentDirectory + "RecordingsTiballi";
-    const filePath = `${directoryPath}/${fileName}`;
-    const { exists } = await FileSystem.getInfoAsync(filePath);
-    if (exists) {
-      await FileSystem.deleteAsync(filePath);
-      console.log(`Deleted file: ${fileName}`);
-    } else {
-      console.log(`File: ${fileName} does not exist`);
-    }
-  }
-
-  /*Usefull helpful function- DONT delete*/
-  async function deleteFromJSONFile(fileName, id) {
-    const dirPath = `${FileSystem.documentDirectory}RecordingsTiballi/`;
-
-    let fileContents = {};
-    try {
-      const path = `${dirPath}/${fileName}`;
-      const fileData = await FileSystem.readAsStringAsync(path);
-      if (fileData) {
-        fileContents = JSON.parse(fileData);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-
-    if (fileContents[id]) {
-      let fileToDelete = fileContents[id].fileName;
-      console.log(fileToDelete);
-      deleteFile(fileToDelete);
-
-      /*   const pathJson = `${FileSystem.documentDirectory}${
-        "RecordingsTiballi/" + fileName
-      }`;
-
-      delete fileContents[id];
-      await FileSystem.writeAsStringAsync(
-        pathJson,
-        JSON.stringify(fileContents),
-        {
-          encoding: FileSystem.EncodingType.UTF8,
-        }
-      );*/
-    }
-  }
-
-  /*Usefull helpful function- DONT delete*/
   async function readJSONFile(fileName) {
     const path = `${FileSystem.documentDirectory}${
       "RecordingsTiballi/" + fileName
@@ -335,7 +287,7 @@ const RecordingSectionManyWord = (props) => {
     };
     setRecordings(updatedRecordings);
   }
-
+  x;
   function displayRecordingsData(recordings) {
     recordings.forEach((recordingLine, index) => {
       console.log("Recording", index + 1);
