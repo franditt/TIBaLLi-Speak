@@ -144,6 +144,17 @@ const DropdownComponent = () => {
     recordedWord = bool;
   };
 
+  let SubmitedWord = false;
+  const setSubmitedWord = (bool) => {
+    SubmitedWord = bool;
+    if (SubmitedWord == true) {
+      setValueDropdown1(null);
+      setIsFocusDropdown1(false);
+      setValueDropdown2(null);
+      setIsFocusDropdown2(false);
+    }
+  };
+
   return (
     <View>
       <View
@@ -272,6 +283,9 @@ const DropdownComponent = () => {
             <RecordingSectionCategory
               categoryValue={findLabel1(valueDropdown1)}
               categoryID={valueDropdown1}
+              wordValue={findLabel2(valueDropdown2)}
+              wordID={valueDropdown2}
+              setSubmitedWord={setSubmitedWord}
             />
           </View>
         )}
@@ -317,6 +331,7 @@ const DropdownComponent = () => {
               categoryValue={findLabel1(valueDropdown1)}
               categoryID={valueDropdown1}
               setRecorded={setRecorded}
+              setSubmitedWord={setSubmitedWord}
             />
           </View>
         )}

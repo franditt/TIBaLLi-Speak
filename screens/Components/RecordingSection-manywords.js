@@ -1,10 +1,11 @@
 import { Audio } from "expo-av";
+import React, { useState, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import React, { useState } from "react";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
-import { Button, StyleSheet, Text, View } from "react-native";
 import * as FileSystem from "expo-file-system";
 import * as MediaLibrary from "expo-media-library";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
+import { Button, StyleSheet, Text, View, Modal } from "react-native";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);
@@ -19,6 +20,33 @@ const RecordingSectionManyWord = (props) => {
     { id: 3, word: "React" },
     { id: 4, word: "Native" },
   ];
+
+  //Modal ---------------------------------------------------------
+  const [isModalVisibleCorrectSubmit, setisModalVisibleCorrectSubmit] =
+    useState(false);
+  const [chooseDataCorrectSubmit, setischooseDataCorrectSubmit] = useState();
+
+  const changeModalVisibleCorrectSubmit = (bool) => {
+    setisModalVisibleCorrectSubmit(bool);
+  };
+
+  //Empty the recordings array
+  // Add a new state variable to keep track of the previous recordings
+  const [previousRecordings, setPreviousRecordings] = React.useState([]);
+
+  // Add a useEffect hook to log the recordings array when it changes
+  React.useEffect(() => {
+    console.log(recordings);
+    setPreviousRecordings(recordings);
+  }, [recordings]);
+
+  const setDataCorrectSubmit = (data) => {
+    setischooseDataCorrectSubmit(data);
+    if (data == "Return") {
+      changeModalVisibleCorrectSubmit(false);
+      props.setSubmitedWord(true);
+    }
+  };
 
   async function updateJSONFile(fileName) {
     const path = `${FileSystem.documentDirectory}${
@@ -60,6 +88,7 @@ const RecordingSectionManyWord = (props) => {
         const newID = lastID + 1;
         fileContents = Object.assign({}, fileContents, {
           [newID]: {
+            sound: recording.sound,
             ID: newID,
             duration: recording.duration,
             date: recording.date,
@@ -78,8 +107,6 @@ const RecordingSectionManyWord = (props) => {
     await FileSystem.writeAsStringAsync(path, JSON.stringify(fileContents), {
       encoding: FileSystem.EncodingType.UTF8,
     });
-
-    console.log(fileContents);
   }
 
   async function printFilesInDirectory(directory) {
@@ -140,6 +167,8 @@ const RecordingSectionManyWord = (props) => {
       saveRecordingsPhone("RecordingsTiballi");
     }
   }
+
+  /*Usefull helpful function- DONT delete*/
   async function deleteFile(fileName) {
     const directoryPath = FileSystem.documentDirectory + "RecordingsTiballi";
     const filePath = `${directoryPath}/${fileName}`;
@@ -154,12 +183,11 @@ const RecordingSectionManyWord = (props) => {
 
   /*Usefull helpful function- DONT delete*/
   async function deleteFromJSONFile(fileName, id) {
-    const path = `${FileSystem.documentDirectory}${
-      "RecordingsTiballi/" + fileName
-    }`;
+    const dirPath = `${FileSystem.documentDirectory}RecordingsTiballi/`;
 
     let fileContents = {};
     try {
+      const path = `${dirPath}/${fileName}`;
       const fileData = await FileSystem.readAsStringAsync(path);
       if (fileData) {
         fileContents = JSON.parse(fileData);
@@ -169,18 +197,30 @@ const RecordingSectionManyWord = (props) => {
     }
 
     if (fileContents[id]) {
+      let fileToDelete = fileContents[id].fileName;
+      console.log(fileToDelete);
+      deleteFile(fileToDelete);
+
+      /*   const pathJson = `${FileSystem.documentDirectory}${
+        "RecordingsTiballi/" + fileName
+      }`;
+
       delete fileContents[id];
-      await FileSystem.writeAsStringAsync(path, JSON.stringify(fileContents), {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
-    } else {
-      console.log("Object with specified id not found in the file.");
+      await FileSystem.writeAsStringAsync(
+        pathJson,
+        JSON.stringify(fileContents),
+        {
+          encoding: FileSystem.EncodingType.UTF8,
+        }
+      );*/
     }
   }
 
   /*Usefull helpful function- DONT delete*/
   async function readJSONFile(fileName) {
-    const path = `${FileSystem.documentDirectory}${fileName}`;
+    const path = `${FileSystem.documentDirectory}${
+      "RecordingsTiballi/" + fileName
+    }`;
     let fileContents = {};
 
     try {
@@ -206,29 +246,33 @@ const RecordingSectionManyWord = (props) => {
   }
 
   const handleSkip = (index) => {
-    if (index != words.length) setIndex(index + 1);
+    if (index + 1 == words.length) {
+      handleSubmit(index);
+      return;
+    }
+    if (index + 1 != words.length) setIndex(index + 1);
     let updatedRecordings = [...recordings];
     updatedRecordings[index] = { duration: 0, file: "empty", sound: "empty" };
     setRecordings(updatedRecordings);
     //function for submiting
-    if (index == words.length) {
-      handleSubmit(index);
-    }
   };
 
   async function handleSubmit(index) {
-    if (recordings[index] == undefined) {
-      console.log("show modal with error - dont save");
-      return;
-    }
-    /*setRecordings([...recordings]);
-    checkSavePermission();*/
-    //saveRecordingsPhone("RecordingsTiballi");
-    //deleteFile("test.txt");
-    /*updateJSONFile("RecordingsPhone.json");
-    printDirectoryFiles("RecordingsTiballi");*/
-    deleteFromJSONFile("RecordingsPhone.json", 1);
-    readJSONFile("RecordingsPhone.json");
+    setRecordings([...recordings]);
+    checkSavePermission();
+    saveRecordingsPhone("RecordingsTiballi");
+    updateJSONFile("RecordingsPhone.json");
+    //deleteFile("recording-685d1b3d-322c-42e7-90d0-9bff3674f2b5.3gp");
+    //deleteFromJSONFile("RecordingsPhone.json", 1);
+    //deleteFile("recording-685d1b3d-322c-42e7-90d0-9bff3674f2b5.3gp");
+    //printDirectoryFiles("RecordingsTiballi");
+    //readJSONFile("RecordingsPhone.json");
+    console.log("edo");
+    setRecordings([]);
+    console.log(recordings);
+    //readJSONFile("RecordingsPhone.json");
+
+    changeModalVisibleCorrectSubmit(true);
   }
 
   async function checkSavePermission() {
@@ -280,7 +324,7 @@ const RecordingSectionManyWord = (props) => {
     // replace the previously recorded audio for the current word
     const date = new Date();
     updatedRecordings[index] = {
-      //sound: sound,
+      sound: sound,
       duration: getDurationFormatted(status.durationMillis),
       file: recording.getURI(),
       date: date.toLocaleDateString(),
@@ -355,14 +399,18 @@ const RecordingSectionManyWord = (props) => {
       <View style={styles.buttonWrapper}>
         <FontAwesome.Button
           name={
-            recording ? "stop" : recordings[0] == null ? "microphone" : "repeat"
+            recording
+              ? "stop"
+              : recordings[index] == null
+              ? "microphone"
+              : "repeat"
           }
           onPress={recording ? stopRecording : startRecording}
           style={styles.buttonWrapper}
         >
           {recording
             ? "Stop Recording"
-            : recordings[0] == null
+            : recordings[index] == null
             ? "Start Recording"
             : "Record Again"}
         </FontAwesome.Button>
@@ -442,6 +490,19 @@ const RecordingSectionManyWord = (props) => {
           </View>
         )}
       </View>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalVisibleCorrectSubmit}
+        nRequestClose={() => changeModalVisibleCorrectSubmit(false)}
+      >
+        <SubmitCorrect1Word
+          changeModalVisible={changeModalVisibleCorrectSubmit}
+          setData={setDataCorrectSubmit}
+          headerText="Saved Successfully"
+          descriptionText="Congratulations! Your recording has been saved successfully to your local device. You can now record more words or phrases, or you can visit the Upload Recording page to save your recordings online."
+        />
+      </Modal>
     </View>
   );
 };

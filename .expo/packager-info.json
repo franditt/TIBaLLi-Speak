@@ -1,0 +1,9 @@
+{
+  "expoServerPort": 19000,
+  "packagerPort": 19000,
+  "expoServerNgrokUrl": "https://r5-phy.anonymous.tiballi-project-voice-services.exp.direct",
+  "packagerNgrokUrl": "https://r5-phy.anonymous.tiballi-project-voice-services.exp.direct",
+  "ngrokPid": 24968,
+  "packagerPid": null,
+  "webpackServerPort": null
+}
