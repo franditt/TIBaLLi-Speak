@@ -1,11 +1,11 @@
 import { Audio } from "expo-av";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { StatusBar } from "expo-status-bar";
 import * as FileSystem from "expo-file-system";
 import * as MediaLibrary from "expo-media-library";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
-import { Button, StyleSheet, Text, View, Modal } from "react-native";
+import { StyleSheet, Text, View, Modal } from "react-native";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);

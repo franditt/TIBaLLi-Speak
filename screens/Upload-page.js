@@ -10,16 +10,22 @@ import {
   View,
   Modal,
   TouchableOpacity,
-  SafeAreaView,
-  FlatList,
   ScrollView,
 } from "react-native";
 import { EmptySelection } from "./Components/Modals/SubmitEmptySelection.js";
 import { CheckConnectionDefault } from "./Components/Modals/CheckConnectionDefault.js";
+import { CheckConnectionStep2Pos } from "./Components/Modals/CheckConnectionStep2Pos";
+import { CheckConnectionStep2Neg } from "./Components/Modals/CheckConnectionStep2Neg";
+import { ProgressBarScreen } from "./Components/Modals/ProgressBarScreen";
+
 import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
+import firebase from "../firebaseConfig.js";
+import { storage } from "../firebaseConfig.js";
+import { ref, uploadBytes } from "firebase/storage";
 
 const UploadPage = () => {
   //Variables
+  const [progress, setProgress] = useState(0.5);
   const [deletedRecordingID, setDeletedRecordingID] = useState(null);
   const [deletedRecordingFileName, setDeletedRecordingFileName] =
     useState(null);
@@ -51,8 +57,64 @@ const UploadPage = () => {
   };
 
   const setModalConnectionDefault = (data) => {
-    if (data == "Okay") {
+    if (data == true) {
       changeModalConnectionDefault(false);
+      changeModalConnectionStep2Pos(true);
+    } else {
+    }
+  };
+
+  //---------------- CONNECTION STEP 2 POSSITIVE RECORDING -------------------
+  const [isModalConnectionStep2Pos, setisModalConnectionStep2Pos] =
+    useState(false);
+  const [chooseDataConnectionStep2Pos, setischooseDataConnectionStep2Pos] =
+    useState();
+
+  const changeModalConnectionStep2Pos = (bool) => {
+    setisModalConnectionStep2Pos(bool);
+  };
+
+  const setModalConnectionStep2Pos = (data) => {
+    console.log(data);
+    if (data == "Cancel") {
+      setisModalConnectionStep2Pos(false);
+      console.log("edo");
+      //changeModalConnectionStep2Pos(true);
+    } else if (data == "Upload") {
+      //changeModalConnectionStep2Neg(true);
+    }
+  };
+
+  //---------------- CONNECTION STEP 2 NEGGATIVE RECORDING -------------------
+  const [isModalConnectionStep2Neg, setisModalConnectionStep2Neg] =
+    useState(false);
+  const [chooseDataConnectionStep2Neg, setischooseDataConnectionStep2Neg] =
+    useState();
+
+  const changeModalConnectionStep2Neg = (bool) => {
+    setisModalConnectionStep2Neg(bool);
+  };
+
+  const setModalConnectionStep2Neg = (data) => {
+    if (data == true) {
+      changeModalConnectionStep2Neg(false);
+    } else {
+    }
+  };
+
+  //---------------- Progress Bar Screen -------------------
+  const [isModalProgressBarScreen, setisProgressBarScreen] = useState(true);
+  const [chooseDataProgressBarScreen, setischooseDataProgressBarScreen] =
+    useState();
+
+  const changeModalProgressBarScreen = (bool) => {
+    setisModalProgressBarScreen(bool);
+  };
+
+  const setModalProgressBarScreen = (data) => {
+    if (data == true) {
+      changeModalProgressBarScreen(false);
+    } else {
     }
   };
 
@@ -103,10 +165,12 @@ const UploadPage = () => {
           ID: item.ID,
           date: item.date,
           time: item.time,
-          category: item.wordName,
+          wordName: item.wordName,
           sound: item.sound,
           file: item.fileURI,
           fileName: item.fileName,
+          categoryID: item.categoryID,
+          wordID: item.wordID,
         }));
 
         setData(audioFiles);
@@ -115,15 +179,39 @@ const UploadPage = () => {
     fetchData();
   }, [data]);
 
-  const handleSubmit = () => {
+  const fetch = require("node-fetch"); // import fetch function from global window object
+
+  async function handleSubmit() {
     let checkBoxes = checkedIndexes;
     console.log(checkBoxes);
     if (checkBoxes.length == 0) {
       //modal notifying
       changeModalEmptySelectionRecording(true);
       return;
+    } else {
+      //modal gia elegxo connection
+      changeModalConnectionDefault(true);
+      //checkBoxes.forEach(UploadData);
+      //na anikso modal edo kai na allaso tin timi sto screen
     }
-  };
+  }
+
+  async function UploadData(index) {
+    console.log("Index" + index);
+
+    //deleteFromJSONFile("RecordingsPhone.json", deletedRecordingID);
+    //deleteFile(deletedRecordingFileName);
+
+    const fileRef = ref(
+      storage,
+      `recordings/Category${data[index].categoryID}/Word${data[index].wordID}/${data[index].fileName}`
+    );
+    const response = await fetch(data[index].file);
+    const blob = await response.blob();
+    uploadBytes(fileRef, blob).then(() => {
+      console.log("File Uploaded");
+    });
+  }
 
   const handleDelete = (index) => {
     setDeletedRecordingID(data[index].ID);
@@ -178,20 +266,6 @@ const UploadPage = () => {
       if (fileData) {
         fileContents = JSON.parse(fileData);
       }
-      /*if (fileContents[id]) {
-        delete fileContents[id];
-        await FileSystem.writeAsStringAsync(
-          pathJson,
-          JSON.stringify(fileContents),
-          {
-            encoding: FileSystem.EncodingType.UTF8,
-          }
-        );
-      }
-    } catch (error) {
-      console.log(error);
-    }
-    console.log("ok");*/
       const index = Object.keys(fileContents).find(
         (key) => fileContents[key].ID === id
       );
@@ -208,7 +282,6 @@ const UploadPage = () => {
     } catch (error) {
       console.log(error);
     }
-    console.log("ok");
   }
 
   /*Usefull helpful function- DONT delete*/
@@ -319,7 +392,7 @@ const UploadPage = () => {
                 </View>
                 <View style={styles.categoryContainer}>
                   <Text style={styles.category}>Recorded Word:</Text>
-                  <Text style={styles.category}>"{file.category}"</Text>
+                  <Text style={styles.category}>"{file.wordName}"</Text>
                 </View>
               </View>
             </View>
@@ -388,14 +461,40 @@ const UploadPage = () => {
       <Modal
         transparent={true}
         animationType="fade"
-        visible={isModalEmptySelectionRecording}
-        nRequestClose={() => changeModalEmptySelectionRecording(false)}
+        visible={isModalConnectionDefault}
+        nRequestClose={() => changeModalConnectionDefault(false)}
       >
         <CheckConnectionDefault
-          changeModalVisible={changeModalEmptySelectionRecording}
-          setData={setEmptyRecordingSelection}
-          headerText="Uploading error"
-          descriptionText="WARNING: Please select all the recording files that you want to upload before clicking this button."
+          changeModalVisible={changeModalConnectionDefault}
+          setData={setModalConnectionDefault}
+          headerText="Check your connection"
+          descriptionText="We recommend a download speed of at least 3Mbps to upload recording to the server."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalConnectionStep2Pos}
+        nRequestClose={() => changeModalConnectionStep2Pos(false)}
+      >
+        <CheckConnectionStep2Pos
+          changeModalVisible={changeModalConnectionStep2Pos}
+          setData={setModalConnectionStep2Pos}
+          headerText="OK connection"
+          descriptionText="We recommend a download speed of at least 3Mbps to upload recording to the server."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalConnectionStep2Neg}
+        nRequestClose={() => changeModalConnectionStep2Neg(false)}
+      >
+        <CheckConnectionStep2Neg
+          changeModalVisible={changeModalConnectionStep2Neg}
+          setData={setModalConnectionStep2Neg}
+          headerText="No connection"
+          descriptionText="We recommend a download speed of at least 3Mbps to upload recording to the server."
         />
       </Modal>
       <Modal
@@ -408,6 +507,20 @@ const UploadPage = () => {
           changeModalVisible={changeModalDeleteRecording}
           setData={setDataModalDeleteRecording}
           headerText="Remove Selected Recording"
+          descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalProgressBarScreen}
+        nRequestClose={() => changeModalProgressBarScreen(false)}
+      >
+        <ProgressBarScreen
+          changeModalVisible={changeModalProgressBarScreen}
+          setData={setModalProgressBarScreen}
+          progressValue={progress}
+          headerText="Progress bar"
           descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
         />
       </Modal>

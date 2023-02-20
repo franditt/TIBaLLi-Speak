@@ -6,7 +6,7 @@ import * as MediaLibrary from "expo-media-library";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
-import { Button, StyleSheet, Text, View, Modal } from "react-native";
+import { StyleSheet, Text, View, Modal } from "react-native";
 
 const RecordingSection1Word = (props) => {
   let [index, setIndex] = useState(0);

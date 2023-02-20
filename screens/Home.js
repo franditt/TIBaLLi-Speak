@@ -1,14 +1,9 @@
 import React, { useState } from "react";
 import {
-  Button,
   StyleSheet,
   Text,
-  Touchable,
-  TouchableOpacity,
   View,
   Modal,
-  Dimensions,
-  SafeAreaView,
 } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import RadioGroup from "react-native-radio-buttons-group";

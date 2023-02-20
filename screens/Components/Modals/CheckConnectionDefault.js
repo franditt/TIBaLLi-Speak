@@ -7,14 +7,18 @@ import {
   Dimensions,
 } from "react-native";
 import { Icon } from "@rneui/themed/dist";
+import { useNetInfo } from "@react-native-community/netinfo";
 
 const WIDTH = Dimensions.get("window").width;
 const HEIGHT_MODAL = 220;
 
 const CheckConnectionDefault = (props) => {
+  const netInfo = useNetInfo();
+
   closeModal = (bool, data) => {
+    console.log("Is connected?", netInfo.isConnected);
     props.changeModalVisible(bool, data);
-    props.setData(data);
+    props.setData(netInfo.isConnected);
   };
   return (
     <TouchableOpacity disabled={true} style={styles.container}>
@@ -22,9 +26,9 @@ const CheckConnectionDefault = (props) => {
         <View style={styles.textView}>
           <View style={styles.header}>
             <Icon
-              name="warning"
-              color="red"
-              size={35}
+              name="wifi"
+              color="black"
+              size={38}
               style={{
                 float: "right",
                 marginLeft: 30,
@@ -42,9 +46,9 @@ const CheckConnectionDefault = (props) => {
         <View style={styles.buttonsView}>
           <TouchableOpacity
             style={styles.touchableOpacity}
-            onPress={() => closeModal(false, "Okay")}
+            onPress={() => closeModal(false, "Check")}
           >
-            <Text style={[styles.text, { color: "blue" }]}>Okay</Text>
+            <Text style={[styles.text, { color: "blue" }]}>Check now</Text>
           </TouchableOpacity>
         </View>
       </View>
