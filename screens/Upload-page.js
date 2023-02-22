@@ -19,13 +19,9 @@ import { CheckConnectionStep2Neg } from "./Components/Modals/CheckConnectionStep
 import { ProgressBarScreen } from "./Components/Modals/ProgressBarScreen";
 
 import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
-import firebase from "../firebaseConfig.js";
-import { storage } from "../firebaseConfig.js";
-import { ref, uploadBytes } from "firebase/storage";
 
 const UploadPage = () => {
   //Variables
-  const [progress, setProgress] = useState(0.5);
   const [deletedRecordingID, setDeletedRecordingID] = useState(null);
   const [deletedRecordingFileName, setDeletedRecordingFileName] =
     useState(null);
@@ -103,12 +99,12 @@ const UploadPage = () => {
   };
 
   //---------------- Progress Bar Screen -------------------
-  const [isModalProgressBarScreen, setisProgressBarScreen] = useState(true);
+  const [isModalProgressBarScreen, setisProgressBarScreen] = useState(false);
   const [chooseDataProgressBarScreen, setischooseDataProgressBarScreen] =
     useState();
 
   const changeModalProgressBarScreen = (bool) => {
-    setisModalProgressBarScreen(bool);
+    setisProgressBarScreen(bool);
   };
 
   const setModalProgressBarScreen = (data) => {
@@ -189,28 +185,13 @@ const UploadPage = () => {
       changeModalEmptySelectionRecording(true);
       return;
     } else {
+      changeModalProgressBarScreen(true);
+
       //modal gia elegxo connection
-      changeModalConnectionDefault(true);
+      // changeModalConnectionDefault(true);
       //checkBoxes.forEach(UploadData);
       //na anikso modal edo kai na allaso tin timi sto screen
     }
-  }
-
-  async function UploadData(index) {
-    console.log("Index" + index);
-
-    //deleteFromJSONFile("RecordingsPhone.json", deletedRecordingID);
-    //deleteFile(deletedRecordingFileName);
-
-    const fileRef = ref(
-      storage,
-      `recordings/Category${data[index].categoryID}/Word${data[index].wordID}/${data[index].fileName}`
-    );
-    const response = await fetch(data[index].file);
-    const blob = await response.blob();
-    uploadBytes(fileRef, blob).then(() => {
-      console.log("File Uploaded");
-    });
   }
 
   const handleDelete = (index) => {
@@ -519,7 +500,8 @@ const UploadPage = () => {
         <ProgressBarScreen
           changeModalVisible={changeModalProgressBarScreen}
           setData={setModalProgressBarScreen}
-          progressValue={progress}
+          checkBoxes={checkedIndexes}
+          dataArray={data}
           headerText="Progress bar"
           descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
         />
