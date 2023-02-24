@@ -1,0 +1,12 @@
+Listing 2 files in Firebase Storage...
+
+
+Category: "Item 1" - Word: "Word 1" has recording files in the following 2 filenames and upload dates:
+
+-> recording-18f8e306-dab8-4856-b57b-9ba7079eb068.3gp  ( Uploaded on: Feb 22, 2023, 8:30:25 PM)
+-> recording-bbccf089-4229-4126-b0fe-595fe9aece27.3gp  ( Uploaded on: Feb 22, 2023, 8:37:42 PM)
+
+
+Category: "Item 4" - Word: "Word 8" has recording files in the following 1 filename and upload date:
+
+-> recording-cdd55835-5058-48c3-b646-6e3d43ddcb4a.3gp  ( Uploaded on: Feb 24, 2023, 8:10:07 PM)

@@ -1,38 +1,24 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-} from "react-native";
+import { StyleSheet, Text, View, Modal } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import RadioGroup from "react-native-radio-buttons-group";
 import RecordingSection from "./Components/RecordingSection-1word";
 import RecordingSectionCategory from "./Components/RecordingSection-manywords";
 import { CategoryModal } from "./Components/Modals/ChangeCategoryModal.js";
 let selectedOptionRadioButton = "one-word";
+const categoryData = require("../assets/categoryData.json");
+const wordsData = require("../assets/wordsData.json");
 
-const category_list = [
-  { label: "Item 1", value: "1" },
-  { label: "Item 2", value: "2" },
-  { label: "Item 3", value: "3" },
-  { label: "Item 4", value: "4" },
-  { label: "Item 5", value: "5" },
-  { label: "Item 6", value: "6" },
-  { label: "Item 7", value: "7" },
-  { label: "Item 8", value: "8" },
-];
+const category_list = categoryData.map((item) => ({
+  label: item.label,
+  value: item.value,
+}));
 
-const words_list = [
-  { label: "Item a", value: "1" },
-  { label: "Item b", value: "2" },
-  { label: "Item c", value: "3" },
-  { label: "Item d", value: "4" },
-  { label: "Item e", value: "5" },
-  { label: "Item g", value: "6" },
-  { label: "Item h", value: "7" },
-  { label: "Item i", value: "8" },
-];
+const words_list = wordsData.map((item) => ({
+  label: item.label,
+  value: item.value,
+  category: item.category,
+}));
 
 const DropdownComponent = () => {
   const [valueDropdown1, setValueDropdown1] = useState(null);
@@ -243,7 +229,7 @@ const DropdownComponent = () => {
             selectedTextStyle={styles.selectedTextStyle}
             inputSearchStyle={styles.inputSearchStyle}
             iconStyle={styles.iconStyle}
-            data={words_list}
+            data={words_list.filter((word) => word.category === valueDropdown1)}
             search
             maxHeight={300}
             labelField="label"

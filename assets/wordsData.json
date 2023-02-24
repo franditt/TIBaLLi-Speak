@@ -1,0 +1,10 @@
+[
+  { "label": "Word 1", "value": "1", "category": "1" },
+  { "label": "Word 2", "value": "2", "category": "1" },
+  { "label": "Word 3", "value": "3", "category": "2" },
+  { "label": "Word 4", "value": "4", "category": "2" },
+  { "label": "Word 5", "value": "5", "category": "3" },
+  { "label": "Word 6", "value": "6", "category": "3" },
+  { "label": "Word 7", "value": "7", "category": "3" },
+  { "label": "Word 8", "value": "8", "category": "4" }
+]
