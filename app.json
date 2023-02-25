@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Tiballi project",
-    "slug": "Tiballi project",
+    "name": "my-app",
+    "slug": "my-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFFFFF"
     },
     "updates": {
       "fallbackToCacheTimeout": 0
@@ -20,10 +20,11 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/W4RA_logo.jpg",
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.tiballiproject.app"
+      "package": "com.tiballiproject.app",
+      "android.disableAutomaticComponentCreation": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
