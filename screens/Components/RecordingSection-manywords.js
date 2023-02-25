@@ -287,7 +287,7 @@ const RecordingSectionManyWord = (props) => {
     };
     setRecordings(updatedRecordings);
   }
-  x;
+
   function displayRecordingsData(recordings) {
     recordings.forEach((recordingLine, index) => {
       console.log("Recording", index + 1);
