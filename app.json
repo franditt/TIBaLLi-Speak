@@ -23,8 +23,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.tiballiproject.app",
-      "android.disableAutomaticComponentCreation": true
+      "package": "com.tiballiproject.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
