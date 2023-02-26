@@ -1,9 +1,3 @@
-import { Audio } from "expo-av";
-import Checkbox from "expo-checkbox";
-import * as MediaLibrary from "expo-media-library";
-import * as FileSystem from "expo-file-system";
-import { FontAwesome } from "@expo/vector-icons";
-import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
@@ -12,13 +6,18 @@ import {
   TouchableOpacity,
   ScrollView,
 } from "react-native";
+import { Audio } from "expo-av";
+import Checkbox from "expo-checkbox";
+import * as FileSystem from "expo-file-system";
+import { FontAwesome } from "@expo/vector-icons";
+import React, { useState, useEffect } from "react";
+import * as MediaLibrary from "expo-media-library";
+import { ProgressBarScreen } from "./Components/Modals/ProgressBarScreen";
+import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
 import { EmptySelection } from "./Components/Modals/SubmitEmptySelection.js";
 import { CheckConnectionDefault } from "./Components/Modals/CheckConnectionDefault.js";
 import { CheckConnectionStep2Pos } from "./Components/Modals/CheckConnectionStep2Pos";
 import { CheckConnectionStep2Neg } from "./Components/Modals/CheckConnectionStep2Neg";
-import { ProgressBarScreen } from "./Components/Modals/ProgressBarScreen";
-
-import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
 
 const UploadPage = () => {
   //Variables
@@ -71,11 +70,8 @@ const UploadPage = () => {
   };
 
   const setModalConnectionStep2Pos = (data) => {
-    console.log(data);
     if (data == "Cancel") {
       setisModalConnectionStep2Pos(false);
-      console.log("edo");
-      //changeModalConnectionStep2Pos(true);
     } else if (data == "Upload") {
       //changeModalConnectionStep2Neg(true);
     }
@@ -179,18 +175,11 @@ const UploadPage = () => {
 
   async function handleSubmit() {
     let checkBoxes = checkedIndexes;
-    console.log(checkBoxes);
     if (checkBoxes.length == 0) {
-      //modal notifying
       changeModalEmptySelectionRecording(true);
       return;
     } else {
       changeModalProgressBarScreen(true);
-
-      //modal gia elegxo connection
-      // changeModalConnectionDefault(true);
-      //checkBoxes.forEach(UploadData);
-      //na anikso modal edo kai na allaso tin timi sto screen
     }
   }
 
@@ -230,7 +219,6 @@ const UploadPage = () => {
     const { exists } = await FileSystem.getInfoAsync(filePath);
     if (exists) {
       await FileSystem.deleteAsync(filePath);
-      console.log(`Deleted file: ${fileName}`);
     } else {
       console.log(`File: ${fileName} does not exist`);
     }
@@ -287,7 +275,6 @@ const UploadPage = () => {
       if (fileData) {
         fileContents = JSON.parse(fileData);
       }
-      console.log(fileContents);
     } catch (error) {
       console.log(error);
     }
@@ -313,7 +300,6 @@ const UploadPage = () => {
       const directoryContents = await FileSystem.readDirectoryAsync(
         directoryPath
       );
-      console.log(directoryContents);
     }
   }
 

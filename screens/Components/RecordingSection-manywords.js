@@ -4,8 +4,9 @@ import { StatusBar } from "expo-status-bar";
 import * as FileSystem from "expo-file-system";
 import * as MediaLibrary from "expo-media-library";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
 import { StyleSheet, Text, View, Modal } from "react-native";
+import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
+import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);
@@ -14,12 +15,22 @@ const RecordingSectionManyWord = (props) => {
   let [recordings, setRecordings] = React.useState([]);
   let [currentRecording, setCurrentRecording] = useState(null);
 
-  const words = [
-    { id: 1, word: "Hello" },
-    { id: 2, word: "World" },
-    { id: 3, word: "React" },
-    { id: 4, word: "Native" },
-  ];
+  const words = {
+    1: [
+      { label: "Word 1", value: "1", category: "1" },
+      { label: "Word 2", value: "2", category: "1" },
+    ],
+    2: [
+      { label: "Word 3", value: "3", category: "2" },
+      { label: "Word 4", value: "4", category: "2" },
+    ],
+    3: [
+      { label: "Word 5", value: "5", category: "3" },
+      { label: "Word 6", value: "6", category: "3" },
+      { label: "Word 7", value: "7", category: "3" },
+    ],
+    4: [{ label: "Word 8", value: "8", category: "4" }],
+  };
 
   //Modal ---------------------------------------------------------
   const [isModalVisibleCorrectSubmit, setisModalVisibleCorrectSubmit] =
@@ -30,13 +41,26 @@ const RecordingSectionManyWord = (props) => {
     setisModalVisibleCorrectSubmit(bool);
   };
 
-  //Empty the recordings array
-  // Add a new state variable to keep track of the previous recordings
+  //Modals------------------------------------------------------------------------
+  const [isModalVisibleEmptySubmit, setisModalVisibleEmptySubmit] =
+    useState(false);
+  const [chooseDataEmptySubmit, setischooseDataEmptySubmit] = useState();
+
+  const changeModalVisibleEmptySubmit = (bool) => {
+    setisModalVisibleEmptySubmit(bool);
+  };
+
+  const setDataEmptySubmit = (data) => {
+    setischooseDataEmptySubmit(data);
+    if (data == "Return") {
+      changeModalVisibleEmptySubmit(false);
+    }
+  };
+
   const [previousRecordings, setPreviousRecordings] = React.useState([]);
 
   // Add a useEffect hook to log the recordings array when it changes
   React.useEffect(() => {
-    console.log(recordings);
     setPreviousRecordings(recordings);
   }, [recordings]);
 
@@ -63,7 +87,6 @@ const RecordingSectionManyWord = (props) => {
 
     if (!isFileExists) {
       try {
-        console.log("exist");
         await FileSystem.writeAsStringAsync(path, JSON.stringify({}), {
           encoding: FileSystem.EncodingType.UTF8,
         });
@@ -109,15 +132,6 @@ const RecordingSectionManyWord = (props) => {
     });
   }
 
-  async function printFilesInDirectory(directory) {
-    try {
-      const files = await Expo.FileSystem.readDirectoryAsync(directory);
-      console.log(files);
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
   async function printDirectoryFiles(directoryName) {
     const directoryPath = FileSystem.documentDirectory + directoryName;
     const { exists, isDirectory } = await FileSystem.getInfoAsync(
@@ -126,14 +140,11 @@ const RecordingSectionManyWord = (props) => {
 
     if (!exists) {
       await FileSystem.makeDirectoryAsync(directoryPath);
-      console.log("Directory created");
     } else if (!isDirectory) {
-      console.log(`A file with the name ${directoryName} already exists`);
     } else {
       const directoryContents = await FileSystem.readDirectoryAsync(
         directoryPath
       );
-      console.log("Directory contents: ", directoryContents);
     }
   }
 
@@ -145,16 +156,10 @@ const RecordingSectionManyWord = (props) => {
 
     if (!exists) {
       await FileSystem.makeDirectoryAsync(directoryPath);
-      //console.log("Directory created");
     } else if (!isDirectory) {
-      //console.log(`A file with the name ${directoryName} already exists`);
     } else {
-      //console.log(`The directory ${directoryName} already exists`);
       recordings.forEach(async (recording) => {
         if (recording.file !== "empty") {
-          //const testFile = directoryPath + "/test.txt";
-          //await FileSystem.writeAsStringAsync(testFile, "This is a test file.");
-          //console.log("Test file created");
           const destination =
             directoryPath + "/" + recording.file.split("/").pop();
           await FileSystem.copyAsync({
@@ -178,7 +183,6 @@ const RecordingSectionManyWord = (props) => {
     try {
       const info = await FileSystem.getInfoAsync(path);
       if (!info.exists) {
-        console.log("The file does not exist");
         return;
       }
     } catch (error) {
@@ -193,20 +197,17 @@ const RecordingSectionManyWord = (props) => {
     } catch (error) {
       console.log(error);
     }
-
-    console.log(fileContents);
   }
 
   const handleSkip = (index) => {
-    if (index + 1 == words.length) {
+    if (index + 1 == words[props.categoryID].length) {
       handleSubmit(index);
       return;
     }
-    if (index + 1 != words.length) setIndex(index + 1);
+    if (index + 1 != words[props.categoryID].length) setIndex(index + 1);
     let updatedRecordings = [...recordings];
     updatedRecordings[index] = { duration: 0, file: "empty", sound: "empty" };
     setRecordings(updatedRecordings);
-    //function for submiting
   };
 
   async function handleSubmit(index) {
@@ -214,16 +215,10 @@ const RecordingSectionManyWord = (props) => {
     checkSavePermission();
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
-    //deleteFile("recording-685d1b3d-322c-42e7-90d0-9bff3674f2b5.3gp");
-    //deleteFromJSONFile("RecordingsPhone.json", 1);
-    //deleteFile("recording-685d1b3d-322c-42e7-90d0-9bff3674f2b5.3gp");
     //printDirectoryFiles("RecordingsTiballi");
     //readJSONFile("RecordingsPhone.json");
-    console.log("edo");
     setRecordings([]);
-    console.log(recordings);
     //readJSONFile("RecordingsPhone.json");
-
     changeModalVisibleCorrectSubmit(true);
   }
 
@@ -236,7 +231,7 @@ const RecordingSectionManyWord = (props) => {
 
   async function handleSave(index) {
     if (recordings[index] == undefined) {
-      console.log("show modal with error - dont save");
+      changeModalVisibleEmptySubmit();
       return;
     }
     setIndex(index + 1);
@@ -282,19 +277,10 @@ const RecordingSectionManyWord = (props) => {
       date: date.toLocaleDateString(),
       time: date.toLocaleTimeString(),
       categoryID: props.categoryID,
-      wordID: words[index].id,
-      wordName: words[index].word,
+      wordID: words[props.categoryID][index].value,
+      wordName: words[props.categoryID][index].label,
     };
     setRecordings(updatedRecordings);
-  }
-
-  function displayRecordingsData(recordings) {
-    recordings.forEach((recordingLine, index) => {
-      console.log("Recording", index + 1);
-      console.log("Duration:", recordingLine.duration);
-      console.log("File Name:", recordingLine.file);
-      console.log("Sound:", recordingLine.sound);
-    });
   }
 
   function getDurationFormatted(millis) {
@@ -345,7 +331,7 @@ const RecordingSectionManyWord = (props) => {
             alignItems: "center",
           }}
         >
-          " {words[index].word} "
+          " {words[props.categoryID][index].label} "
         </Text>
       </View>
       <View style={styles.buttonWrapper}>
@@ -377,7 +363,7 @@ const RecordingSectionManyWord = (props) => {
       {getRecordingLines()}
       <StatusBar style="auto" />
       <View style={styles.buttonWrapperSubmitView}>
-        {index !== words.length - 1 ? (
+        {index !== words[props.categoryID].length - 1 ? (
           <View
             style={[
               styles.buttonsContainer,
@@ -453,6 +439,19 @@ const RecordingSectionManyWord = (props) => {
           setData={setDataCorrectSubmit}
           headerText="Saved Successfully"
           descriptionText="Congratulations! Your recording has been saved successfully to your local device. You can now record more words or phrases, or you can visit the Upload Recording page to save your recordings online."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalVisibleEmptySubmit}
+        nRequestClose={() => changeModalVisibleEmptySubmit(false)}
+      >
+        <SubmitEmpty1Word
+          changeModalVisible={changeModalVisibleEmptySubmit}
+          setData={setDataEmptySubmit}
+          headerText="Submitting empty recording"
+          descriptionText="We're sorry, but your submission cannot be processed as it appears to be an empty recording. Please record the word or skip it and try again."
         />
       </Modal>
     </View>

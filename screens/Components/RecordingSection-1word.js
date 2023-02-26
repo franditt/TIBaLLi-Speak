@@ -4,9 +4,9 @@ import { StatusBar } from "expo-status-bar";
 import * as FileSystem from "expo-file-system";
 import * as MediaLibrary from "expo-media-library";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
+import { StyleSheet, Text, View, Modal } from "react-native";
 import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
-import { StyleSheet, Text, View, Modal } from "react-native";
 
 const RecordingSection1Word = (props) => {
   let [index, setIndex] = useState(0);
@@ -20,7 +20,6 @@ const RecordingSection1Word = (props) => {
 
   // Add a useEffect hook to log the recordings array when it changes
   React.useEffect(() => {
-    console.log(recordings);
     setPreviousRecordings(recordings);
   }, [recordings]);
 
@@ -78,7 +77,6 @@ const RecordingSection1Word = (props) => {
 
     if (!isFileExists) {
       try {
-        console.log("exist");
         await FileSystem.writeAsStringAsync(path, JSON.stringify({}), {
           encoding: FileSystem.EncodingType.UTF8,
         });
@@ -165,8 +163,6 @@ const RecordingSection1Word = (props) => {
     } catch (error) {
       console.log(error);
     }
-
-    console.log(fileContents);
   }
 
   async function printDirectoryFiles(directoryName) {
@@ -177,14 +173,12 @@ const RecordingSection1Word = (props) => {
 
     if (!exists) {
       await FileSystem.makeDirectoryAsync(directoryPath);
-      console.log("Directory created");
     } else if (!isDirectory) {
       console.log(`A file with the name ${directoryName} already exists`);
     } else {
       const directoryContents = await FileSystem.readDirectoryAsync(
         directoryPath
       );
-      console.log("Directory contents: ", directoryContents);
     }
   }
 
@@ -196,16 +190,10 @@ const RecordingSection1Word = (props) => {
 
     if (!exists) {
       await FileSystem.makeDirectoryAsync(directoryPath);
-      //console.log("Directory created");
     } else if (!isDirectory) {
-      //console.log(`A file with the name ${directoryName} already exists`);
     } else {
-      //console.log(`The directory ${directoryName} already exists`);
       recordings.forEach(async (recording) => {
         if (recording.file !== "empty") {
-          //const testFile = directoryPath + "/test.txt";
-          //await FileSystem.writeAsStringAsync(testFile, "This is a test file.");
-          //console.log("Test file created");
           const destination =
             directoryPath + "/" + recording.file.split("/").pop();
           await FileSystem.copyAsync({
