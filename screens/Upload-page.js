@@ -365,8 +365,8 @@ const UploadPage = () => {
             </View>
             <View style={styles.actionsRow}>
               <TouchableOpacity
-                onPress={() => handleDelete(index)}
                 style={styles.actionContainer}
+                onPress={() => handleDelete(index)}
               >
                 <FontAwesome
                   name="trash-o"
@@ -377,8 +377,8 @@ const UploadPage = () => {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => handlePlay(index, file.file, file.sound)}
                 style={styles.actionContainer}
+                onPress={() => handlePlay(index, file.file, file.sound)}
               >
                 <FontAwesome
                   name="play-circle-o"
@@ -610,3 +610,4 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
 });
+
