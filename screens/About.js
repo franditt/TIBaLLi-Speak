@@ -1,46 +1,48 @@
 import React from "react";
-import { StyleSheet, View, Text, Image } from "react-native";
+import { StyleSheet, View, Text, Image, ScrollView } from "react-native";
 
 const AboutContent = () => {
   return (
-    <View style={styles.container}>
-      <View style={{ padding: 20, paddingTop: 0 }}>
+    <ScrollView>
+      <View style={styles.container}>
+        <View style={{ padding: 20, paddingTop: 0 }}>
+          <Image
+            source={require("../assets/W4RA_logo.jpg")}
+            style={{
+              height: 90,
+              resizeMode: "contain",
+            }}
+          />
+        </View>
+        <Text style={styles.title}>
+          TIBaLLi: Making AI Work for Internet Inclusiveness in the Global South
+        </Text>
+        <Text style={[styles.text, { marginTop: 20 }]}>
+          The TIBaLLi project aims to deliver a novel and participatory AI
+          method that can deal with many "small" local languages in spoken form.
+          This project uses crowd-sourcing and field experimentation to develop
+          a new approach to participatory AI that is especially relevant for the
+          Global South.
+        </Text>
+        <Text style={styles.subtitle}>
+          Future Applications of TIBaLLi Project:
+        </Text>
+        <Text style={styles.text}>
+          The TIBaLLi project will also explore new ways to deliver information
+          in speech and local languages to communities beyond the current
+          boundaries of the internet. This will help bridge the digital divide
+          in low-resource environments and empower local businesses and
+          enterprises in the Global South.
+        </Text>
         <Image
-          source={require("../assets/W4RA_logo.jpg")}
+          source={require("../assets/About_Us.jpg")}
           style={{
-            height: 90,
+            height: 200,
             resizeMode: "contain",
           }}
         />
       </View>
-      <Text style={styles.title}>
-        TIBaLLi: Making AI Work for Internet Inclusiveness in the Global South
-      </Text>
-      <Text style={[styles.text, { marginTop: 20 }]}>
-        The TIBaLLi project aims to deliver a novel and participatory AI method
-        that can deal with many "small" local languages in spoken form. This
-        project uses crowd-sourcing and field experimentation to develop a new
-        approach to participatory AI that is especially relevant for the Global
-        South.
-      </Text>
-      <Text style={styles.subtitle}>
-        Future Applications of TIBaLLi Project:
-      </Text>
-      <Text style={styles.text}>
-        The TIBaLLi project will also explore new ways to deliver information in
-        speech and local languages to communities beyond the current boundaries
-        of the internet. This will help bridge the digital divide in
-        low-resource environments and empower local businesses and enterprises
-        in the Global South.
-      </Text>
-      <Image
-        source={require("../assets/About_Us.jpg")}
-        style={{
-          height: 200,
-          resizeMode: "contain",
-        }}
-      />
-    </View>
+    </ScrollView>
   );
 };
 

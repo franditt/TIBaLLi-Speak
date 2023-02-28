@@ -16,7 +16,6 @@ const CheckConnectionDefault = (props) => {
   const netInfo = useNetInfo();
 
   closeModal = (bool, data) => {
-    console.log("Is connected?", netInfo.isConnected);
     props.changeModalVisible(bool, data);
     props.setData(netInfo.isConnected);
   };

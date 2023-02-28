@@ -131,8 +131,8 @@ const RecordingSection1Word = (props) => {
     checkSavePermission();
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
-    printDirectoryFiles("RecordingsTiballi");
-    readJSONFile("RecordingsPhone.json");
+    //printDirectoryFiles("RecordingsTiballi");
+    //readJSONFile("RecordingsPhone.json");
     setRecordings([]);
     //modal for congrats
     changeModalVisibleCorrectSubmit(true);

@@ -7,6 +7,7 @@ import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { StyleSheet, Text, View, Modal } from "react-native";
 import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
+import { SubmitZeroSelection } from "./Modals/SubmitZeroSelection.js";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);
@@ -54,6 +55,23 @@ const RecordingSectionManyWord = (props) => {
     setischooseDataEmptySubmit(data);
     if (data == "Return") {
       changeModalVisibleEmptySubmit(false);
+    }
+  };
+
+  //Zero Modals------------------------------------------------------------------------
+  const [isModalVisibleZeroSubmit, setisModalVisibleZeroSubmit] =
+    useState(false);
+  const [chooseDataZeroSubmit, setischooseDataZeroSubmit] = useState();
+
+  const changeModalVisibleZeroSubmit = (bool) => {
+    setisModalVisibleZeroSubmit(bool);
+  };
+
+  const setDataZeroSubmit = (data) => {
+    setischooseDataZeroSubmit(data);
+    if (data == "Okay") {
+      changeModalVisibleZeroSubmit(false);
+      setIndex(0);
     }
   };
 
@@ -210,6 +228,16 @@ const RecordingSectionManyWord = (props) => {
     setRecordings(updatedRecordings);
   };
 
+  function countRecording() {
+    let count = 0;
+    recordings.forEach((recording) => {
+      if (recording.sound !== "empty") {
+        count++;
+      }
+    });
+    return count;
+  }
+
   async function handleSubmit(index) {
     setRecordings([...recordings]);
     checkSavePermission();
@@ -217,9 +245,13 @@ const RecordingSectionManyWord = (props) => {
     updateJSONFile("RecordingsPhone.json");
     //printDirectoryFiles("RecordingsTiballi");
     //readJSONFile("RecordingsPhone.json");
-    setRecordings([]);
     //readJSONFile("RecordingsPhone.json");
-    changeModalVisibleCorrectSubmit(true);
+    if (countRecording() === 0) {
+      changeModalVisibleZeroSubmit(true);
+    } else {
+      changeModalVisibleCorrectSubmit(true);
+    }
+    setRecordings([]);
   }
 
   async function checkSavePermission() {
@@ -439,6 +471,19 @@ const RecordingSectionManyWord = (props) => {
           setData={setDataCorrectSubmit}
           headerText="Saved Successfully"
           descriptionText="Congratulations! Your recording has been saved successfully to your local device. You can now record more words or phrases, or you can visit the Upload Recording page to save your recordings online."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalVisibleZeroSubmit}
+        nRequestClose={() => changeModalVisibleZeroSubmit(false)}
+      >
+        <SubmitZeroSelection
+          changeModalVisible={changeModalVisibleZeroSubmit}
+          setData={setDataZeroSubmit}
+          headerText="Empty Submitition"
+          descriptionText="Cannot submit anything because no files have been recorded. Please select the category again and record some words and try again."
         />
       </Modal>
       <Modal

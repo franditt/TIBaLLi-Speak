@@ -52,10 +52,11 @@ const UploadPage = () => {
   };
 
   const setModalConnectionDefault = (data) => {
+    changeModalConnectionDefault(false);
     if (data == true) {
-      changeModalConnectionDefault(false);
       changeModalConnectionStep2Pos(true);
     } else {
+      changeModalConnectionStep2Neg(true);
     }
   };
 
@@ -73,6 +74,7 @@ const UploadPage = () => {
     if (data == "Cancel") {
       setisModalConnectionStep2Pos(false);
     } else if (data == "Upload") {
+      changeModalProgressBarScreen(true);
       //changeModalConnectionStep2Neg(true);
     }
   };
@@ -88,9 +90,11 @@ const UploadPage = () => {
   };
 
   const setModalConnectionStep2Neg = (data) => {
-    if (data == true) {
+    if (data == "TryAgain") {
       changeModalConnectionStep2Neg(false);
-    } else {
+      changeModalConnectionDefault(true);
+    } else if (data == "Cancel") {
+      changeModalConnectionStep2Neg(false);
     }
   };
 
@@ -179,7 +183,7 @@ const UploadPage = () => {
       changeModalEmptySelectionRecording(true);
       return;
     } else {
-      changeModalProgressBarScreen(true);
+      changeModalConnectionDefault(true);
     }
   }
 
@@ -461,7 +465,7 @@ const UploadPage = () => {
           changeModalVisible={changeModalConnectionStep2Neg}
           setData={setModalConnectionStep2Neg}
           headerText="No connection"
-          descriptionText="We recommend a download speed of at least 3Mbps to upload recording to the server."
+          descriptionText="You don't seem to have an active internet connection. Please check your connection and try again."
         />
       </Modal>
       <Modal
@@ -610,4 +614,3 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
 });
-

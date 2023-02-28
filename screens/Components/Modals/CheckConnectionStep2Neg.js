@@ -22,7 +22,7 @@ const CheckConnectionStep2Neg = (props) => {
         <View style={styles.textView}>
           <View style={styles.header}>
             <Icon
-              name="wifi"
+              name="warning"
               color="red"
               size={38}
               style={{
@@ -42,9 +42,15 @@ const CheckConnectionStep2Neg = (props) => {
         <View style={styles.buttonsView}>
           <TouchableOpacity
             style={styles.touchableOpacity}
-            onPress={() => closeModal(false, "Check")}
+            onPress={() => closeModal(false, "Cancel")}
           >
-            <Text style={[styles.text, { color: "blue" }]}>Check now</Text>
+            <Text style={[styles.text, { color: "blue" }]}>Cancel</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.touchableOpacity}
+            onPress={() => closeModal(false, "TryAgain")}
+          >
+            <Text style={[styles.text, { color: "blue" }]}>Try Again</Text>
           </TouchableOpacity>
         </View>
       </View>
