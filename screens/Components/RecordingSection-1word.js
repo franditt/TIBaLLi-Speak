@@ -123,12 +123,12 @@ const RecordingSection1Word = (props) => {
   }
 
   async function handleSave(index) {
+    checkSavePermission();
     if (recordings[index] == undefined) {
       changeModalVisibleEmptySubmit(true);
       return;
     }
     setRecordings([...recordings]);
-    checkSavePermission();
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
     //printDirectoryFiles("RecordingsTiballi");

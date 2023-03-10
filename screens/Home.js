@@ -188,7 +188,7 @@ const DropdownComponent = () => {
           selectedTextStyle={styles.selectedTextStyle}
           inputSearchStyle={styles.inputSearchStyle}
           iconStyle={styles.iconStyle}
-          data={category_list}
+          data={category_list.sort((a, b) => a.label.localeCompare(b.label))}
           search
           maxHeight={300}
           labelField="label"
@@ -229,7 +229,9 @@ const DropdownComponent = () => {
             selectedTextStyle={styles.selectedTextStyle}
             inputSearchStyle={styles.inputSearchStyle}
             iconStyle={styles.iconStyle}
-            data={words_list.filter((word) => word.category === valueDropdown1)}
+          data={words_list
+              .filter((word) => word.category === valueDropdown1)
+              .sort((a, b) => a.label.localeCompare(b.label))}
             search
             maxHeight={300}
             labelField="label"

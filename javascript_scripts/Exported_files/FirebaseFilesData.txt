@@ -1,0 +1,33 @@
+Listing 6 files in Firebase Storage...
+
+Category: "Precipitation Intensities" - Word: "Drizzle" has recording files in the following 3 filenames and upload dates:
+-> recording-4d45da74-ac02-4f88-8fa8-28d68aab55bb.3gp  ( Uploaded on: Feb 27, 2023, 11:00:24 PM)
+-> recording-e52cec28-3dda-4960-8ad1-5088237dd95f.3gp  ( Uploaded on: Feb 27, 2023, 11:00:24 PM)
+-> recording-f954ae31-ca6f-4864-851c-e5857b6b6994.3gp  ( Uploaded on: Mar 7, 2023, 11:12:19 AM)
+
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Category: "Precipitation Intensities" - Word: "Heavy" has recording files in the following 1 filename and upload date:
+-> recording-78ab860b-0f75-4832-8132-98a593b1fbb2.3gp  ( Uploaded on: Feb 27, 2023, 10:56:30 PM)
+
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Category: "Farming Techniques" - Word: "Storm" has recording files in the following 1 filename and upload date:
+-> recording-9a0e420f-7085-4049-8fa1-baaa86a016e5.3gp  ( Uploaded on: Mar 7, 2023, 11:12:18 AM)
+
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Category: "Days of the week" - Word: "Corn" has recording files in the following 1 filename and upload date:
+-> recording-2d02b789-3790-4572-9fcb-c07150d9ea76.3gp  ( Uploaded on: Mar 7, 2023, 11:12:21 AM)
+
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Category: "Days of the week" - Word: "Cowpea" has recording files in the following 1 filename and upload date:
+-> recording-f501c92a-8f8e-4cd2-a83d-386c22665f24.3gp  ( Uploaded on: Feb 28, 2023, 5:09:37 PM)
+
+
+---------------------------------------------------------------------------------------------------------------------------
