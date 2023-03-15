@@ -12,16 +12,18 @@ import * as FileSystem from "expo-file-system";
 import { FontAwesome } from "@expo/vector-icons";
 import React, { useState, useEffect } from "react";
 import * as MediaLibrary from "expo-media-library";
+import { useNetInfo } from "@react-native-community/netinfo";
 import { ProgressBarScreen } from "./Components/Modals/ProgressBarScreen";
 import { DeleteARecording } from "./Components/Modals/DeleteARecording.js";
 import { EmptySelection } from "./Components/Modals/SubmitEmptySelection.js";
-import { CheckConnectionDefault } from "./Components/Modals/CheckConnectionDefault.js";
 import { CheckConnectionStep2Pos } from "./Components/Modals/CheckConnectionStep2Pos";
 import { CheckConnectionStep2Neg } from "./Components/Modals/CheckConnectionStep2Neg";
 
 const UploadPage = () => {
   //Variables
   const [deletedRecordingID, setDeletedRecordingID] = useState(null);
+  const netInfo = useNetInfo();
+
   const [deletedRecordingFileName, setDeletedRecordingFileName] =
     useState(null);
 
@@ -29,7 +31,6 @@ const UploadPage = () => {
   //------------------EMPTY SELECTION RECORDING -------------------
   const [isModalEmptySelectionRecording, setisModalEmptySelectionRecording] =
     useState(false);
-  const [chooseDataCorrectSubmit, setischooseDataCorrectSubmit] = useState();
 
   const changeModalEmptySelectionRecording = (bool) => {
     setisModalEmptySelectionRecording(bool);
@@ -41,30 +42,9 @@ const UploadPage = () => {
     }
   };
 
-  //---------------- CONNECTION DEFAULT RECORDING -------------------
-  const [isModalConnectionDefault, setisModalConnectionDefault] =
-    useState(false);
-  const [chooseDataConnectionDefault, setischooseDataConnectionDefault] =
-    useState();
-
-  const changeModalConnectionDefault = (bool) => {
-    setisModalConnectionDefault(bool);
-  };
-
-  const setModalConnectionDefault = (data) => {
-    changeModalConnectionDefault(false);
-    if (data == true) {
-      changeModalConnectionStep2Pos(true);
-    } else {
-      changeModalConnectionStep2Neg(true);
-    }
-  };
-
   //---------------- CONNECTION STEP 2 POSSITIVE RECORDING -------------------
   const [isModalConnectionStep2Pos, setisModalConnectionStep2Pos] =
     useState(false);
-  const [chooseDataConnectionStep2Pos, setischooseDataConnectionStep2Pos] =
-    useState();
 
   const changeModalConnectionStep2Pos = (bool) => {
     setisModalConnectionStep2Pos(bool);
@@ -75,33 +55,25 @@ const UploadPage = () => {
       setisModalConnectionStep2Pos(false);
     } else if (data == "Upload") {
       changeModalProgressBarScreen(true);
-      //changeModalConnectionStep2Neg(true);
     }
   };
 
   //---------------- CONNECTION STEP 2 NEGGATIVE RECORDING -------------------
   const [isModalConnectionStep2Neg, setisModalConnectionStep2Neg] =
     useState(false);
-  const [chooseDataConnectionStep2Neg, setischooseDataConnectionStep2Neg] =
-    useState();
 
   const changeModalConnectionStep2Neg = (bool) => {
     setisModalConnectionStep2Neg(bool);
   };
 
   const setModalConnectionStep2Neg = (data) => {
-    if (data == "TryAgain") {
-      changeModalConnectionStep2Neg(false);
-      changeModalConnectionDefault(true);
-    } else if (data == "Cancel") {
+    if (data == "Cancel") {
       changeModalConnectionStep2Neg(false);
     }
   };
 
   //---------------- Progress Bar Screen -------------------
   const [isModalProgressBarScreen, setisProgressBarScreen] = useState(false);
-  const [chooseDataProgressBarScreen, setischooseDataProgressBarScreen] =
-    useState();
 
   const changeModalProgressBarScreen = (bool) => {
     setisProgressBarScreen(bool);
@@ -116,8 +88,6 @@ const UploadPage = () => {
 
   //--------------------- DELETE RECORDING -----------------------
   const [isModalDeleteRecording, setisModalDeleteRecording] = useState(false);
-  const [chooseDataDeleteRecording, setischooseDataDeleteRecording] =
-    useState();
 
   const changeModalDeleteRecording = (bool) => {
     setisModalDeleteRecording(bool);
@@ -183,7 +153,11 @@ const UploadPage = () => {
       changeModalEmptySelectionRecording(true);
       return;
     } else {
-      changeModalConnectionDefault(true);
+      if (netInfo.isConnected === true) {
+        changeModalConnectionStep2Pos(true);
+      } else {
+        changeModalConnectionStep2Neg(true);
+      }
     }
   }
 
@@ -427,19 +401,6 @@ const UploadPage = () => {
           setData={setEmptyRecordingSelection}
           headerText="Uploading error"
           descriptionText="WARNING: Please select all the recording files that you want to upload before clicking this button."
-        />
-      </Modal>
-      <Modal
-        transparent={true}
-        animationType="fade"
-        visible={isModalConnectionDefault}
-        nRequestClose={() => changeModalConnectionDefault(false)}
-      >
-        <CheckConnectionDefault
-          changeModalVisible={changeModalConnectionDefault}
-          setData={setModalConnectionDefault}
-          headerText="Check your connection"
-          descriptionText="We recommend a download speed of at least 3Mbps to upload recording to the server."
         />
       </Modal>
       <Modal

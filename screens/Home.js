@@ -35,7 +35,7 @@ const DropdownComponent = () => {
     },
     {
       id: "2",
-      label: "Category",
+      label: "List",
       value: "one-category",
       color: "#00357B",
     },
@@ -125,15 +125,8 @@ const DropdownComponent = () => {
     recordedWord = bool;
   };
 
-  let SubmitedWord = false;
-  const setSubmitedWord = (bool) => {
-    SubmitedWord = bool;
-    if (SubmitedWord == true) {
-      setValueDropdown1(null);
-      setIsFocusDropdown1(false);
-      setValueDropdown2(null);
-      setIsFocusDropdown2(false);
-    }
+  const setSubmitedWord = (option) => {
+    recordedWord = false;
   };
 
   return (
@@ -229,7 +222,7 @@ const DropdownComponent = () => {
             selectedTextStyle={styles.selectedTextStyle}
             inputSearchStyle={styles.inputSearchStyle}
             iconStyle={styles.iconStyle}
-          data={words_list
+            data={words_list
               .filter((word) => word.category === valueDropdown1)
               .sort((a, b) => a.label.localeCompare(b.label))}
             search

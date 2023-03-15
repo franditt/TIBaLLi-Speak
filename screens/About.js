@@ -5,11 +5,30 @@ const AboutContent = () => {
   return (
     <ScrollView>
       <View style={styles.container}>
-        <View style={{ padding: 20, paddingTop: 0 }}>
+        <View
+          style={{
+            padding: 20,
+            paddingTop: 0,
+            flexDirection: "row",
+            height: 90,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <Image
             source={require("../assets/W4RA_logo.jpg")}
             style={{
+              height: 70,
+              flex: 1,
+              resizeMode: "contain",
+              marginRight: 5,
+            }}
+          />
+          <Image
+            source={require("../assets/logo_Tiballi_2.png")}
+            style={{
               height: 90,
+              flex: 1,
               resizeMode: "contain",
             }}
           />

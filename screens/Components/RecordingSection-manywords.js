@@ -1,5 +1,5 @@
 import { Audio } from "expo-av";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
 import * as FileSystem from "expo-file-system";
 import * as MediaLibrary from "expo-media-library";
@@ -11,9 +11,9 @@ import { SubmitZeroSelection } from "./Modals/SubmitZeroSelection.js";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);
-  let [message, setMessage] = React.useState("");
-  let [recording, setRecording] = React.useState();
-  let [recordings, setRecordings] = React.useState([]);
+  let [message, setMessage] = useState("");
+  let [recording, setRecording] = useState();
+  let [recordings, setRecordings] = useState([]);
   let [currentRecording, setCurrentRecording] = useState(null);
 
   const words = {
@@ -1791,7 +1791,8 @@ const RecordingSectionManyWord = (props) => {
     setischooseDataCorrectSubmit(data);
     if (data == "Return") {
       changeModalVisibleCorrectSubmit(false);
-      props.setSubmitedWord(true);
+      setIndex(0);
+      props.setSubmitedWord("Category");
     }
   };
 
@@ -1945,6 +1946,8 @@ const RecordingSectionManyWord = (props) => {
 
   async function handleSubmit(index) {
     checkSavePermission();
+    console.log(recordings);
+
     setRecordings([...recordings]);
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
@@ -2051,6 +2054,22 @@ const RecordingSectionManyWord = (props) => {
 
   return (
     <View>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          alignSelf: "center",
+        }}
+      >
+        <Text style={{ marginBottom: 20 }}>
+          <Text style={{ fontWeight: "bold", color: "red" }}>
+            Attention User:
+          </Text>{" "}
+          Please finish recording in a category before changing to another.
+          Changing categories during a recording session may cause progress
+          loss.
+        </Text>
+      </View>
       <View
         style={{
           flexDirection: "row",

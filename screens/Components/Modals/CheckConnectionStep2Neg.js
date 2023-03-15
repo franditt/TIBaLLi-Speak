@@ -46,12 +46,6 @@ const CheckConnectionStep2Neg = (props) => {
           >
             <Text style={[styles.text, { color: "blue" }]}>Cancel</Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.touchableOpacity}
-            onPress={() => closeModal(false, "TryAgain")}
-          >
-            <Text style={[styles.text, { color: "blue" }]}>Try Again</Text>
-          </TouchableOpacity>
         </View>
       </View>
     </TouchableOpacity>
