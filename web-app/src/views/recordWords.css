@@ -1,0 +1,244 @@
+.containerRadioButton {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}
+.radio-button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radio-button {
+  margin-right: 20px;
+}
+
+.radio-button input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+.radio-button input[type="radio"] + .radio-button-label:before {
+  content: "";
+  display: inline-block;
+  vertical-align: baseline;
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background-color: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.radio-button input[type="radio"]:checked + .radio-button-label:before {
+  background-color: #2196f3;
+  border-color: #2196f3;
+}
+
+
+@media (max-width: 768px) {
+  .radio-button-group {
+    flex-direction: column;
+  }
+
+  .radio-button {
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+}
+
+
+/*Dropdown*/
+
+.content {
+  width: 100%;
+}
+.centerContent{
+  margin: auto;
+}
+select {
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: none;
+  background-color: #fff;
+  width: 100%;
+  max-width: 300px; /* Change this to set a maximum width */
+}
+
+/* Style the dropdown arrow */
+select::-ms-expand {
+  display: none;
+}
+
+select:after {
+  content: "\f107";
+  font-family: "FontAwesome";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Style the options */
+option {
+  font-size: 16px;
+  padding: 10px;
+}
+
+.dropdown {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%207'%3E%3Cpath%20d%3D'M6%206l-5-5H0l6%206%206-6H11l-5%205z'%20fill%3D'%23333'%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+  .dropdown {
+    max-width: 100%;
+  }
+}
+
+/*Record icon*/
+.audio-recorder{
+  display: inline-flex !important;
+  margin-left: 25px;
+}
+
+audio{
+  margin: auto;
+}
+
+/*BIG container*/
+.px-6{
+  margin-bottom: 7%;
+}
+
+
+/*Buttons*/
+
+.button-wrapper-submit-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.button-wrapper-skip, .button-wrapper-save, .button-wrapper-submit {
+  display: inline-block;
+  position: relative;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: transparent;
+  outline: none;
+  padding: 8px 15px;
+  width: auto;
+}
+
+.button-wrapper-skip{
+  border: #cc5500 5px solid;
+  color: #cc5500;
+}
+.button-wrapper-save{
+  border: #3f9d2f 5px solid;
+  color: #3f9d2f;
+}
+.button-wrapper-submit{
+  border: #00357B 5px solid;
+  color: #00357B;
+}
+
+.button-wrapper-skip span, .button-wrapper-save span, .button-wrapper-submit span {
+  position: relative;
+  z-index: 1;
+}
+
+.button-wrapper-skip::before, .button-wrapper-save::before, .button-wrapper-submit::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.button-wrapper-skip::before {
+  background-color: #cc5500;
+}
+
+.button-wrapper-save::before {
+  background-color: #3f9d2f;
+}
+
+.button-wrapper-submit::before {
+  background-color: #00357B;
+}
+
+.button-wrapper-skip:hover::before, .button-wrapper-save:hover::before, .button-wrapper-submit:hover::before {
+  opacity: 1;
+}
+
+.button-wrapper-skip:hover {
+  background-color: #cc5500;
+  color: #fff;
+}
+
+.button-wrapper-save:hover {
+  background-color: #3f9d2f;
+  color: #fff;
+}
+
+.button-wrapper-submit:hover {
+  background-color: #00357B;
+  color: #fff;
+}
+
+.button-wrapper-save {
+  margin-left: 15px;
+}
+.button-wrapper-skip:hover svg {
+  color: white;
+}
+
+#textHover {
+  margin-left: 10px;}
+  
+
+.button-wrapper-skip:hover #textHover ,.button-wrapper-submit:hover #textHover ,.button-wrapper-save:hover #textHover {
+margin-left: 0px;}
