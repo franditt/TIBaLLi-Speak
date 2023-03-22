@@ -7,6 +7,13 @@ import { faStepForward, faSave } from "@fortawesome/free-solid-svg-icons";
 import Navbar from "components/Navbars/AuthNavbar.js";
 import Footer from "components/Footers/Footer.js";
 import { AudioRecorder, useAudioRecorder } from "react-audio-voice-recorder";
+import { storage } from "./firebaseConfig.js";
+import {
+  uploadBytesResumable,
+  ref,
+  uploadBytes,
+  getStorage,
+} from "firebase/storage";
 
 const categoryData = require("assets/files/categoryData.json");
 const wordsData = require("assets/files/wordsData.json");
@@ -1745,29 +1752,6 @@ const words_list_cat = {
 };
 
 export default function Profile() {
-  /////////RECORDING CATEGORY////////////
-  const recorderControls = useAudioRecorder();
-
-  const addAudioElement = (blob) => {
-    const url = URL.createObjectURL(blob);
-    const audio = document.createElement("audio");
-    audio.src = url;
-    audio.controls = true;
-
-    const listForRecordings = document.querySelector("#listForRecordings");
-    if (listForRecordings) {
-      // If the element exists, remove the previous audio element and replace it with the new one
-      listForRecordings.innerHTML = "";
-      listForRecordings.appendChild(audio);
-    } else {
-      // If the element doesn't exist, create it and append the audio element to it
-      const div = document.createElement("div");
-      div.id = "listForRecordings";
-      div.appendChild(audio);
-      document.body.appendChild(div);
-    }
-  };
-
   const [selectedOption, setSelectedOption] = useState("");
   let [index, setIndex] = useState(0);
   const [value, setValue] = useState(null);
@@ -1777,6 +1761,89 @@ export default function Profile() {
   const [value2, setValue2] = useState(null);
   const [wordValue, setWordValue] = useState("");
   const [wordValueID, setWordValueID] = useState(0);
+  /////////RECORDING CATEGORY////////////
+  const recorderControls = useAudioRecorder();
+
+  const uploadAudioFile = async (blob) => {
+    const storage = getStorage();
+    const firebase_location = "recordings/recording.wav";
+    const storageRef = ref(storage, firebase_location);
+
+    // Create a new progress bar
+    const progressBar = document.createElement("progress");
+    progressBar.value = 0;
+    progressBar.max = 100;
+    progressBar.classList.add("loadingBar2");
+
+    const progressValue = document.createElement("div");
+    progressValue.textContent = "0%";
+    progressValue.classList.add("progress-value");
+
+    const loadingBar = document.getElementById("loadingBar");
+    loadingBar.appendChild(progressBar);
+    loadingBar.appendChild(progressValue);
+
+    // Set up an event listener to track the progress of the upload
+    const uploadTask = uploadBytesResumable(storageRef, blob);
+    uploadTask.on(
+      "state_changed",
+      (snapshot) => {
+        const progress =
+          (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        progressBar.value = progress;
+        progressValue.textContent = `${Math.round(progress)}%`;
+        console.log(`Upload progress: ${progress}%`);
+      },
+      (error) => {
+        console.log(error);
+      },
+      () => {
+        console.log("Audio file uploaded to Firebase Storage");
+        // Remove the progress bar once the upload is complete
+        document.body.removeChild(progressBar);
+      }
+    );
+  };
+
+  const addAudioElement = (blob) => {
+    const url = URL.createObjectURL(blob);
+    const audio = document.createElement("audio");
+    audio.src = url;
+    audio.controls = true;
+
+    const downloadBtn = document.createElement("a");
+    downloadBtn.href = url;
+    downloadBtn.download = "recording.wav";
+    downloadBtn.innerText = "SUBMIT THE RECORDING";
+    downloadBtn.classList.add("Upload1word"); // Add a class to downloadBtn
+    downloadBtn.addEventListener("click", () => {
+      uploadAudioFile(blob);
+    });
+
+    const submitButton1Word = document.querySelector("#submitButton1Word");
+    submitButton1Word.appendChild(downloadBtn);
+
+    const wrapper = document.createElement("div");
+    wrapper.appendChild(audio);
+    wrapper.appendChild(downloadBtn);
+
+    const recordingFile = document.getElementById("recording-file-list");
+
+    recordingFile.style.display = "block";
+
+    const listForRecordings = document.querySelector("#listForRecordings");
+    if (listForRecordings) {
+      // If the element exists, remove the previous audio element and replace it with the new one
+      listForRecordings.innerHTML = "";
+      listForRecordings.appendChild(wrapper);
+    } else {
+      // If the element doesn't exist, create it and append the audio element to it
+      const div = document.createElement("div");
+      div.id = "listForRecordings";
+      div.appendChild(wrapper);
+      document.body.appendChild(div);
+    }
+  };
 
   const handleOptionChange = (event) => {
     setSelectedOption(event.target.value);
@@ -1988,7 +2055,6 @@ export default function Profile() {
                                   i < words_list_cat[CategoryID].length;
                                   i++
                                 ) {
-                                  console.log(words_list_cat[CategoryID][i]);
                                   if (
                                     words_list_cat[CategoryID][i].label ===
                                     newWordValue
@@ -2021,7 +2087,7 @@ export default function Profile() {
                                 style={{
                                   fontSize: 30,
                                   fontStyle: "italic",
-                                  margin: "auto",
+                                  margin: "60px auto 25px auto",
                                   color: "grey",
                                   flexDirection: "row",
                                   alignItems: "center",
@@ -2042,7 +2108,24 @@ export default function Profile() {
                                   recorderControls={recorderControls}
                                 />
                               </div>
+                              <span
+                                style={{
+                                  fontSize: 16,
+                                  marginTop: 10,
+                                  color: "#00357B",
+                                  fontWeight: "bold",
+                                  width: "100%",
+                                  marginBottom: 20,
+                                  textAlign: "center",
+                                  display: "none",
+                                }}
+                                id="recording-file-list"
+                              >
+                                The current recording file:
+                              </span>
                               <div id="listForRecordings"></div>
+                              <div id="submitButton1Word"></div>
+                              <div id="loadingBar"></div>
                             </div>
                           )}
                         </div>
@@ -2106,6 +2189,7 @@ export default function Profile() {
                               />
                             </div>
                             <div id="listForRecordings"></div>
+
                             <div className="button-wrapper-submit-view">
                               {index !==
                               words_list_cat[CategoryID].length - 1 ? (
