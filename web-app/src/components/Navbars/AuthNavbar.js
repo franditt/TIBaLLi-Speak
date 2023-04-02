@@ -22,7 +22,29 @@ export default function Navbar(props) {
                 //src={require("assets/logo/w4ra_transparent.png").default}
                 alt="Logo"
                 className="h-auto max-h-8 border-white border-2"
-                style={{ aspectRatio: "9/4", height: "40px", padding: "2px" }}
+                style={{
+                  aspectRatio: "9/4",
+                  height: "40px",
+                  padding: "2px",
+                  boxShadow: "0 2px 15px rgba(0, 0, 0, 0.8)",
+                }}
+              />{" "}
+            </Link>
+            <Link
+              className="text-white text-sm font-bold leading-relaxed inline-block mr-4 py-2 whitespace-nowrap uppercase"
+              to="/"
+            >
+              <img
+                src={require("assets/logo/logo_Tiballi.png").default}
+                //src={require("assets/logo/w4ra_transparent.png").default}
+                alt="Logo"
+                className="h-auto max-h-8 border-white border-2"
+                style={{
+                  aspectRatio: "13/4",
+                  height: "40px",
+                  padding: "2px",
+                  boxShadow: "0 2px 15px rgba(0, 0, 0, 0.8)",
+                }}
               />{" "}
             </Link>
             <button

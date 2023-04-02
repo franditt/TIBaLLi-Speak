@@ -7,6 +7,8 @@ import {
   StyleSheet,
   ImageBackground,
   TouchableOpacity,
+  Linking,
+  Share,
 } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { HomeScreen, UploadPage, About } from "./screens/screen.js";
@@ -15,7 +17,6 @@ import {
   DrawerContentScrollView,
   DrawerItemList,
 } from "@react-navigation/drawer";
-import { Linking, Share } from "react-native";
 
 const CustomDrawer = (props) => {
   return (
@@ -160,7 +161,7 @@ function App() {
         <Drawer.Screen
           name="Record words"
           component={HomeScreen}
-          options={{
+          options={({ navigation }) => ({
             drawerIcon: ({ focused }) => (
               <Ionicons
                 name="mic-outline"
@@ -168,12 +169,12 @@ function App() {
                 color={focused ? "#00357B" : "black"}
               />
             ),
-          }}
+          })}
         />
         <Drawer.Screen
           name="Upload recordings"
           component={UploadPage}
-          options={{
+          options={({ navigation }) => ({
             drawerIcon: ({ focused }) => (
               <Ionicons
                 name="cloud-upload-outline"
@@ -181,12 +182,12 @@ function App() {
                 color={focused ? "#00357B" : "black"}
               />
             ),
-          }}
+          })}
         />
         <Drawer.Screen
           name="About us"
           component={About}
-          options={{
+          options={({ navigation }) => ({
             drawerIcon: ({ focused }) => (
               <Ionicons
                 name="business-outline"
@@ -194,7 +195,7 @@ function App() {
                 color={focused ? "#00357B" : "black"}
               />
             ),
-          }}
+          })}
         />
       </Drawer.Navigator>
     </NavigationContainer>

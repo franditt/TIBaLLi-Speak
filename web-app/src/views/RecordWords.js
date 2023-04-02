@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
-import "./recordWords.css"; // import your CSS file here
+import "./recordWords.css"; // import CSS file here
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStepForward, faSave } from "@fortawesome/free-solid-svg-icons";
+
+import { faStepForward } from "@fortawesome/free-solid-svg-icons";
 import Navbar from "components/Navbars/AuthNavbar.js";
 import Footer from "components/Footers/Footer.js";
+import { faExclamationCircle } from "@fortawesome/free-solid-svg-icons";
+
 import { AudioRecorder, useAudioRecorder } from "react-audio-voice-recorder";
 import { storage } from "./firebaseConfig.js";
-import {
-  uploadBytesResumable,
-  ref,
-  uploadBytes,
-  getStorage,
-} from "firebase/storage";
+import { uploadBytesResumable, ref, getStorage } from "firebase/storage";
 
 const categoryData = require("assets/files/categoryData.json");
 const wordsData = require("assets/files/wordsData.json");
@@ -1753,7 +1751,12 @@ const words_list_cat = {
 
 export default function Profile() {
   const [selectedOption, setSelectedOption] = useState("");
+  const [enableFunction, setEnableFunction] = useState(true);
+  const [enableFunctionList, setEnableFunctionList] = useState(true);
+
   let [index, setIndex] = useState(0);
+  const [haveRecording1Word, setHaveRecording1Word] = useState(false);
+  const [haveRecordingList, setHaveRecordingList] = useState(false);
   const [value, setValue] = useState(null);
   const [CategoryID, setCategoryID] = useState(null);
   const [categoryValue, setcategoryValue] = useState("");
@@ -1761,69 +1764,233 @@ export default function Profile() {
   const [value2, setValue2] = useState(null);
   const [wordValue, setWordValue] = useState("");
   const [wordValueID, setWordValueID] = useState(0);
+  /////////MODALS////////////////
+  const [showModal, setShowModal] = useState(false);
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+    const progressValue = document.querySelector(".progress-value");
+    const progressBar = document.querySelector(".loadingBar2");
+    progressBar.value = 1;
+    progressValue.textContent = `${Math.round(0)}%`;
+    progressValue.classList.add("makeItUnvisible");
+    progressBar.classList.add("makeItUnvisible");
+
+    const recordingFile = document.getElementById("recording-file-list");
+    recordingFile.style.display = "none";
+    if (haveRecording1Word) {
+      const container1Word = document.getElementById("container1Word");
+      container1Word.remove();
+      setHaveRecording1Word(false);
+    } else if (haveRecordingList) {
+      setHaveRecordingList(false);
+    }
+  };
+
+  const [showErrorModal, setShowErrorModal] = useState(false);
+
+  const handleCloseErrorModal = () => {
+    setShowErrorModal(false);
+    const progressBar = document.querySelector(".loadingBar2");
+    const progressValue = document.querySelector(".progress-value");
+    progressBar.value = 1;
+    progressValue.textContent = `${Math.round(0)}%`;
+    progressValue.classList.add("makeItUnvisible");
+    progressBar.classList.add("makeItUnvisible");
+    const div = document.getElementById("divaki");
+    div.remove();
+    const recordingFile = document.getElementById("recording-file-list");
+    recordingFile.style.display = "none";
+    if (haveRecording1Word) {
+      setHaveRecording1Word(false);
+    } else if (haveRecordingList) {
+      setHaveRecordingList(false);
+    }
+  };
+
+  const [showEndSkipModal, setShowEndSkipModal] = useState(false);
+
+  const handleCloseEndSkipModal = () => {
+    setShowEndSkipModal(false);
+  };
+
+  function generateRandomPhrase(length) {
+    const chars =
+      "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let result = "rec";
+    for (let i = 0; i < length; i++) {
+      result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+  }
+
   /////////RECORDING CATEGORY////////////
   const recorderControls = useAudioRecorder();
 
   const uploadAudioFile = async (blob) => {
+    const filename = generateRandomPhrase(17);
     const storage = getStorage();
-    const firebase_location = "recordings/recording.wav";
+    const firebase_location =
+      "recordings/Category" +
+      CategoryID +
+      "/Word" +
+      wordValueID +
+      "/" +
+      filename +
+      ".wav";
     const storageRef = ref(storage, firebase_location);
 
-    // Create a new progress bar
-    const progressBar = document.createElement("progress");
-    progressBar.value = 0;
-    progressBar.max = 100;
-    progressBar.classList.add("loadingBar2");
+    if (selectedOption === "option1") {
+      // Create a new progress bar
+      const progressBar = document.querySelector(".loadingBar2");
 
-    const progressValue = document.createElement("div");
-    progressValue.textContent = "0%";
-    progressValue.classList.add("progress-value");
+      const progressValue = document.querySelector(".progress-value");
+      progressValue.classList.remove("makeItUnvisible");
+      progressBar.classList.remove("makeItUnvisible");
 
-    const loadingBar = document.getElementById("loadingBar");
-    loadingBar.appendChild(progressBar);
-    loadingBar.appendChild(progressValue);
+      try {
+        // Set up an event listener to track the progress of the upload
+        const uploadTask = uploadBytesResumable(storageRef, blob);
+        uploadTask.on(
+          "state_changed",
+          (snapshot) => {
+            const progress =
+              (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+            progressBar.value = progress;
+            progressValue.textContent = `${Math.round(progress)}%`;
+          },
+          (error) => {
+            console.log(error);
+          },
+          () => {
+            console.log("Audio file uploaded to Firebase Storage");
 
-    // Set up an event listener to track the progress of the upload
-    const uploadTask = uploadBytesResumable(storageRef, blob);
-    uploadTask.on(
-      "state_changed",
-      (snapshot) => {
-        const progress =
-          (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        progressBar.value = progress;
-        progressValue.textContent = `${Math.round(progress)}%`;
-        console.log(`Upload progress: ${progress}%`);
-      },
-      (error) => {
+            setShowModal(true); // show the modal
+          }
+        );
+      } catch (error) {
         console.log(error);
-      },
-      () => {
-        console.log("Audio file uploaded to Firebase Storage");
-        // Remove the progress bar once the upload is complete
-        document.body.removeChild(progressBar);
+        setShowErrorModal(true); // show the error modal
       }
-    );
+    } else if (selectedOption === "option2") {
+      // Create a new progress bar
+      const progressBar = document.querySelector("#loadingBarCategory");
+
+      const progressValue = document.querySelector("#progress-valueCategory");
+      progressValue.classList.remove("makeItUnvisible");
+      progressBar.classList.remove("makeItUnvisible");
+
+      try {
+        // Set up an event listener to track the progress of the upload
+        const uploadTask = uploadBytesResumable(storageRef, blob);
+        uploadTask.on(
+          "state_changed",
+          (snapshot) => {
+            const progress =
+              (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+            progressBar.value = progress;
+            progressValue.textContent = `${Math.round(progress)}%`;
+          },
+          (error) => {
+            console.log(error);
+          },
+          () => {
+            setTimeout(() => {
+              console.log("Audio file uploaded to Firebase Storage");
+              const progressValue = document.querySelector(
+                "#progress-valueCategory"
+              );
+              const progressBar = document.querySelector("#loadingBarCategory");
+              progressBar.value = 1;
+              progressValue.textContent = `${Math.round(0)}%`;
+              progressValue.classList.add("makeItUnvisible");
+              progressBar.classList.add("makeItUnvisible");
+              const containerList = document.getElementById("containerList");
+              containerList.remove();
+              const recordingFile = document.getElementById(
+                "recording-file-list-categories"
+              );
+              recordingFile.style.display = "none";
+              setIndex(index + 1);
+            }, 2000);
+          }
+        );
+      } catch (error) {
+        console.log(error);
+        setShowErrorModal(true); // show the error modal
+      }
+    }
   };
 
-  const addAudioElement = (blob) => {
+  function addAudioElementList(blob) {
+    if (!enableFunctionList) {
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const audio = document.createElement("audio");
     audio.src = url;
     audio.controls = true;
-
-    const downloadBtn = document.createElement("a");
+    // na exo to submit the recording and skip the recording so thelo 2 buttons na emfanizonte
+    setHaveRecordingList(true);
+    const downloadBtn = document.createElement("div");
     downloadBtn.href = url;
     downloadBtn.download = "recording.wav";
-    downloadBtn.innerText = "SUBMIT THE RECORDING";
+    downloadBtn.innerText = "SUBMIT THE RECORDING LIST";
+    downloadBtn.classList.add("UploadManyWords"); // Add a class to downloadBtn
+    downloadBtn.addEventListener("click", () => {
+      uploadAudioFile(blob);
+    });
+
+    const submitButton1WordCategories = document.querySelector(
+      "#submitButton1WordCategories"
+    );
+    submitButton1WordCategories.appendChild(downloadBtn);
+
+    const wrapper = document.createElement("div");
+    wrapper.setAttribute("id", "containerList");
+    wrapper.appendChild(audio);
+    wrapper.appendChild(downloadBtn);
+
+    const recordingFile = document.getElementById(
+      "recording-file-list-categories"
+    );
+
+    recordingFile.style.display = "block";
+
+    const listForRecordings = document.querySelector(
+      "#recording-file-list-categories"
+    );
+    if (listForRecordings) {
+      // If the element exists, remove the previous audio element and replace it with the new one
+      listForRecordings.innerHTML = "";
+      listForRecordings.appendChild(wrapper);
+    }
+  }
+
+  function addAudioElement(blob) {
+    if (!enableFunction) {
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const audio = document.createElement("audio");
+    audio.src = url;
+    audio.controls = true;
+    setHaveRecording1Word(true);
+    const downloadBtn = document.createElement("div");
+    downloadBtn.href = url;
+    downloadBtn.download = "recording.wav";
+    downloadBtn.innerText = "SUBMIT THE RECORDING WORD";
     downloadBtn.classList.add("Upload1word"); // Add a class to downloadBtn
     downloadBtn.addEventListener("click", () => {
       uploadAudioFile(blob);
     });
 
-    const submitButton1Word = document.querySelector("#submitButton1Word");
-    submitButton1Word.appendChild(downloadBtn);
+    const submitButton1WordCategories =
+      document.querySelector("#submitButton1Word");
+    submitButton1WordCategories.appendChild(downloadBtn);
 
     const wrapper = document.createElement("div");
+    wrapper.setAttribute("id", "container1Word");
     wrapper.appendChild(audio);
     wrapper.appendChild(downloadBtn);
 
@@ -1836,61 +2003,39 @@ export default function Profile() {
       // If the element exists, remove the previous audio element and replace it with the new one
       listForRecordings.innerHTML = "";
       listForRecordings.appendChild(wrapper);
-    } else {
-      // If the element doesn't exist, create it and append the audio element to it
-      const div = document.createElement("div");
-      div.id = "listForRecordings";
-      div.appendChild(wrapper);
-      document.body.appendChild(div);
     }
-  };
+  }
 
   const handleOptionChange = (event) => {
+    const container1Word = document.getElementById("container1Word");
+    if (container1Word !== null) {
+      container1Word.remove();
+    }
+    if (event.target.value === "option2") {
+      setEnableFunction(false);
+    } else if (event.target.value === "option1") {
+      setEnableFunctionList(false);
+    }
     setSelectedOption(event.target.value);
   };
 
   //FUNCTIONS
   const handleSkip = (index) => {
-    /*if (index + 1 === words[categoryID].length) {
-    handleSubmit(index);
-    return;
-  }
-  if (index + 1 !== words[categoryID].length) setIndex(index + 1);
-  const updatedRecordings = [...recordings];
-  updatedRecordings[index] = { duration: 0, file: "empty", sound: "empty" };
-  setRecordings(updatedRecordings);*/
+    if (haveRecording1Word) {
+      const container1Word = document.getElementById("container1Word");
+      container1Word.remove();
+      setHaveRecording1Word(false);
+    } else if (haveRecordingList) {
+      const containerList = document.getElementById("containerList");
+      containerList.remove();
+      setHaveRecordingList(false);
+    }
+    console.log("ftano");
     if (index + 1 !== words_list_cat[CategoryID].length) setIndex(index + 1);
+    else {
+      //modal for congratulating for recording all the words
+    }
   };
-
-  async function handleSave(index) {
-    /* if (recordings[index] === undefined) {
-    changeModalVisibleEmptySubmit();
-    return;
-  }
-  setIndex(index + 1);
-  setCurrentRecording(null);
-  setRecordings([...recordings]);*/
-    console.log("handleSave");
-  }
-
-  async function handleSubmit(index) {
-    /*checkSavePermission();
-  console.log(recordings);
-
-  setRecordings([...recordings]);
-  saveRecordingsPhone("RecordingsTiballi");
-  updateJSONFile("RecordingsPhone.json");
-  //printDirectoryFiles("RecordingsTiballi");
-  //readJSONFile("RecordingsPhone.json");
-  //readJSONFile("RecordingsPhone.json");
-  if (countRecording() === 0) {
-    changeModalVisibleZeroSubmit(true);
-  } else {
-    changeModalVisibleCorrectSubmit(true);
-  }
-  setRecordings([]);*/
-    console.log("handleSubmit");
-  }
 
   return (
     <>
@@ -1944,6 +2089,63 @@ export default function Profile() {
                     </div>
                   </div>
                 </div>
+                {showModal && (
+                  <div id="myModal" className="modalSuc1Word">
+                    <div className="modalSuc1Word-content">
+                      <span className="close" onClick={handleCloseModal}>
+                        &times;
+                      </span>
+                      <div className="modalSuc1Word-header">
+                        <i className="fas fa-check-circle"></i>
+                        <h2>Congratulations!</h2>
+                      </div>
+                      <div className="modalSuc1Word-body">
+                        <p>Your file has been uploaded.</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {showErrorModal && (
+                  <div id="myModal" className="modalErr1Word">
+                    <div className="modalErr1Word-content">
+                      <span className="close" onClick={handleCloseErrorModal}>
+                        &times;
+                      </span>
+                      <div className="modalErr1Word-header">
+                        <i className="fas fa-times-circle"></i>
+                        <h2>Error!</h2>
+                      </div>
+                      <div className="modalErr1Word-body">
+                        <p>
+                          Something went wrong during the upload process. Please
+                          try again later.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {showEndSkipModal && (
+                  <div id="myModal" className="modalSuc1Word">
+                    <div className="modalSuc1Word-content">
+                      <span className="close" onClick={handleCloseEndSkipModal}>
+                        &times;
+                      </span>
+                      <div className="modalSuc1Word-header">
+                        <i className="fas fa-check-circle"></i>
+
+                        <h2>Congratulations!</h2>
+                      </div>
+                      <div className="modalSuc1Word-body">
+                        <p>
+                          You have subit all the words of this selected
+                          category. You can record each word again or you can
+                          choose another category to continue recording.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div className="containerRadioButton">
                   <div
                     style={{
@@ -2039,6 +2241,15 @@ export default function Profile() {
                             >
                               3. Select your recording word:
                             </div>
+                            <div style={{ marginBottom: 20 }}>
+                              <span
+                                style={{ fontWeight: "bold", color: "red" }}
+                              >
+                                Attention User:
+                              </span>{" "}
+                              The recording audio is replaced with a new one
+                              each time the recording button is pressed. {" "}
+                            </div>
                           </div>
                           <div className="content">
                             <Autocomplete
@@ -2046,6 +2257,15 @@ export default function Profile() {
                               className="centerContent"
                               onChange={(event, newValue2) => {
                                 setValue2(newValue2);
+                                const recordingFile = document.getElementById(
+                                  "recording-file-list"
+                                );
+                                if (recordingFile !== null)
+                                  recordingFile.style.display = "none";
+                                const container1Word =
+                                  document.getElementById("container1Word");
+                                if (container1Word !== null)
+                                  container1Word.remove();
                               }}
                               inputValue={wordValue}
                               onInputChange={(event, newWordValue) => {
@@ -2096,17 +2316,31 @@ export default function Profile() {
                                   marginBottom: "25px",
                                 }}
                               >
-                                "{words_list_cat[CategoryID][wordValueID].label}
-                                "
+                                <span
+                                  style={{
+                                    marginBottom: "15px",
+                                    marginRight: "15px",
+                                  }}
+                                >
+                                  "
+                                  {
+                                    words_list_cat[CategoryID][wordValueID]
+                                      .label
+                                  }
+                                  "
+                                </span>
                                 <AudioRecorder
                                   style={{
                                     display: "inline-flex",
                                   }}
-                                  onRecordingComplete={(blob) =>
-                                    addAudioElement(blob)
-                                  }
+                                  onRecordingComplete={(blob) => {
+                                    setEnableFunction(true);
+                                    addAudioElement(blob);
+                                  }}
                                   recorderControls={recorderControls}
-                                />
+                                >
+                                  RECORD
+                                </AudioRecorder>
                               </div>
                               <span
                                 style={{
@@ -2125,7 +2359,17 @@ export default function Profile() {
                               </span>
                               <div id="listForRecordings"></div>
                               <div id="submitButton1Word"></div>
-                              <div id="loadingBar"></div>
+                              <div id="loadingBar">
+                                <progress
+                                  value="1"
+                                  max="100"
+                                  className="loadingBar2 makeItUnvisible"
+                                  style={{ width: "100%" }}
+                                ></progress>
+                                <div className="progress-value makeItUnvisible">
+                                  0%
+                                </div>
+                              </div>
                             </div>
                           )}
                         </div>
@@ -2159,10 +2403,7 @@ export default function Profile() {
                           </div>
                           <div
                             className="content"
-                            style={{
-                              justifyContent: "center",
-                              display: "inline-grid",
-                            }}
+                            style={{ display: "flow-root" }}
                           >
                             <div
                               style={{
@@ -2172,79 +2413,73 @@ export default function Profile() {
                                 color: "grey",
                                 flexDirection: "row",
                                 alignItems: "center",
-                                display: "inline-flex",
+                                display: "inline-block",
                                 marginTop: "25px",
                                 marginBottom: "25px",
+                                textAlign: "center",
+                                justifyContent: "center",
+                                width: "100%",
                               }}
                             >
-                              "{words_list_cat[CategoryID][index].label}"
+                              <button
+                                className="button-wrapper-skip"
+                                onClick={() => handleSkip(index)}
+                              >
+                                <FontAwesomeIcon
+                                  icon={faStepForward}
+                                  color="#cc5500"
+                                />
+                                <span id="textHover">SKIP</span>
+                              </button>
+                              <span
+                                style={{
+                                  marginBottom: "15px",
+                                  marginRight: "15px",
+                                }}
+                              >
+                                "{words_list_cat[CategoryID][index].label}"
+                              </span>
                               <AudioRecorder
                                 style={{
                                   display: "inline-flex",
                                 }}
-                                onRecordingComplete={(blob) =>
-                                  addAudioElement(blob)
-                                }
+                                onRecordingComplete={(blob) => {
+                                  setEnableFunctionList(true);
+                                  addAudioElementList(blob);
+                                }}
                                 recorderControls={recorderControls}
                               />
                             </div>
-                            <div id="listForRecordings"></div>
+                            <span
+                              style={{
+                                fontSize: 16,
+                                marginTop: 10,
+                                color: "#00357B",
+                                fontWeight: "bold",
+                                width: "100%",
+                                marginBottom: 20,
+                                textAlign: "center",
+                                display: "none",
+                              }}
+                              id="recording-file-list-categories"
+                            >
+                              The current recording file:
+                            </span>
 
-                            <div className="button-wrapper-submit-view">
-                              {index !==
-                              words_list_cat[CategoryID].length - 1 ? (
-                                <div className="buttons-container">
-                                  <button
-                                    className="button-wrapper-skip"
-                                    onClick={() => handleSkip(index)}
-                                  >
-                                    <FontAwesomeIcon
-                                      icon={faStepForward}
-                                      color="#cc5500"
-                                    />
-                                    <span id="textHover">Skip the word</span>
-                                  </button>
-                                  <div style={{ width: 15 }} />
-                                  <button
-                                    className="button-wrapper-save"
-                                    onClick={() => handleSave(index)}
-                                  >
-                                    <FontAwesomeIcon
-                                      icon={faSave}
-                                      color="#3f9d2f"
-                                    />
-                                    <span id="textHover">
-                                      Save and Continue
-                                    </span>
-                                  </button>
-                                </div>
-                              ) : (
-                                <div className="buttons-container">
-                                  <button
-                                    className="button-wrapper-skip"
-                                    onClick={() => handleSkip(index)}
-                                  >
-                                    <FontAwesomeIcon
-                                      icon={faStepForward}
-                                      color="#cc5500"
-                                    />
-                                    <span id="textHover">Skip and Submit</span>
-                                  </button>
-                                  <div style={{ width: 15 }} />
-                                  <button
-                                    className="button-wrapper-submit"
-                                    onClick={() => handleSubmit(index)}
-                                  >
-                                    <FontAwesomeIcon
-                                      icon={faSave}
-                                      color="#00357B"
-                                    />
-                                    <span id="textHover">
-                                      Finish and Submit
-                                    </span>
-                                  </button>
-                                </div>
-                              )}
+                            <div id="submitButton1WordCategories"></div>
+                            <div id="loadingBar">
+                              <progress
+                                value="1"
+                                max="100"
+                                className="loadingBar2 makeItUnvisible"
+                                id="loadingBarCategory"
+                              ></progress>
+                              <div
+                                className="progress-value makeItUnvisible"
+                                id="progress-valueCategory"
+                              >
+                                0%
+                              </div>
                             </div>
                           </div>
                         </div>
