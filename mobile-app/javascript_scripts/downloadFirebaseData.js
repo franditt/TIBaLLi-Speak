@@ -28,35 +28,50 @@ admin.initializeApp({
 
 const bucket = admin.storage().bucket();
 
-bucket.getFiles(function(err, files) {
-  if (err) {
-    console.error('Error getting files from Firebase Storage:', err);
-    return;
-  }
-
-  console.log(`Listing ${files.length-1} files in Firebase Storage...`);
-logStream.write(`Listing ${files.length-1} files in Firebase Storage...\n`);
-  const filesByFolder = {};
-
-  files.forEach((file) => {
-    const folderPath = file.name.split('/').slice(0, -1).join('/');
-    const folderParts = folderPath.split('/');
-
-    if (folderParts.length === 3) {
-      const categoryValue = folderParts[1].slice(-1);
-      const categoryLabel =
-        categories.find((c) => c.value === categoryValue)?.label ||
-        `Unknown category ${categoryValue}`;
-      const wordValue = folderParts[2].slice(-1);
-      const wordLabel =
-        words.find((w) => w.value === wordValue)?.label ||
-        `Unknown word ${wordValue}`;
-      const label = `Category: "${categoryLabel}" - Word: "${wordLabel}"`;
-      filesByFolder[label] = filesByFolder[label] || [];
-      filesByFolder[label].push({ name: file.name, uploadDate: file.metadata.timeCreated });
-    }
-  });
-
+bucket.getFiles(async function(err, files) {
+      if (err) {
+        console.error('Error getting files from Firebase Storage:', err);
+        reject(err);
+        return;
+      }
+    
+      console.log(`Listing the files in Firebase Storage...`);
+      logStream.write(`Listing the files in Firebase Storage...\n`);
+      const filesByFolder = {};
+    
+      for (const file of files) {
+        const folderPath = file.name.split('/').slice(0, -1).join('/');
+        const folderParts = folderPath.split('/');
+    
+        if (folderParts.length === 3) {
+          const categoryValue = folderParts[1].slice(-1);
+          const categoryLabel =
+            categories.find((c) => c.value === categoryValue)?.label ||
+            `Unknown category ${categoryValue}`;
+          const wordValue = folderParts[2].slice(-1);
+          const wordLabel =
+            words.find((w) => w.value === wordValue)?.label ||
+            `Unknown word ${wordValue}`;
+          const label = `Category: "${categoryLabel}" - Word: "${wordLabel}"`;
+    
+          let authorData, genderData;
+          try {
+            const metadata = await file.getMetadata();
+            authorData = metadata[0].metadata.author;
+            genderData = metadata[0].metadata.gender;
+          } catch (error) {
+            console.error('Error getting metadata:', error);
+          }
+    
+          filesByFolder[label] = filesByFolder[label] || [];
+          filesByFolder[label].push({
+            name: file.name,
+            uploadDate: file.metadata.timeCreated,
+            author: authorData,
+            gender: genderData
+          });	  
+        }
+      }
   Object.entries(filesByFolder).forEach(([label, files]) => {
   
     if (files.length > 1) {
@@ -66,13 +81,15 @@ logStream.write(`Listing ${files.length-1} files in Firebase Storage...\n`);
       console.log(`\n${label} has recording files in the following ${files.length} filename and upload date:\n`);
       logStream.write(`\n${label} has recording files in the following ${files.length} filename and upload date:\n`);
     }
+	var count =0;
     files.forEach((file) => {
+		count++;
       const dateObj = new Date(file.uploadDate);
       const options = { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true };
       const formattedDate = dateObj.toLocaleDateString('en-US', options);
-      console.log(`-> ${file.name.split('/').pop()}  ( Uploaded on: ${formattedDate})`);
-      logStream.write(`-> ${file.name.split('/').pop()}  ( Uploaded on: ${formattedDate})\n`);
-    });
+	  console.log(`-> ${count}) ${file.name.split('/').pop()}  ( Uploaded on: ${formattedDate}) - Contributor: ${file.author} (${file.gender} )`);
+	  logStream.write(`-> ${count}) ${file.name.split('/').pop()}  ( Uploaded on: ${formattedDate}) - Contributor: ${file.author} (${file.gender})\n`);
+   });
     
      console.log(`\n---------------------------------------------------------------------------------------------------------------------------`);
       logStream.write(`\n\n---------------------------------------------------------------------------------------------------------------------------\n`);

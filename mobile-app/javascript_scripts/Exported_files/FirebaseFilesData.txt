@@ -1,33 +1,17 @@
-Listing 6 files in Firebase Storage...
+Listing the files in Firebase Storage...
 
-Category: "Precipitation Intensities" - Word: "Drizzle" has recording files in the following 3 filenames and upload dates:
--> recording-4d45da74-ac02-4f88-8fa8-28d68aab55bb.3gp  ( Uploaded on: Feb 27, 2023, 11:00:24 PM)
--> recording-e52cec28-3dda-4960-8ad1-5088237dd95f.3gp  ( Uploaded on: Feb 27, 2023, 11:00:24 PM)
--> recording-f954ae31-ca6f-4864-851c-e5857b6b6994.3gp  ( Uploaded on: Mar 7, 2023, 11:12:19 AM)
-
-
----------------------------------------------------------------------------------------------------------------------------
-
-Category: "Precipitation Intensities" - Word: "Heavy" has recording files in the following 1 filename and upload date:
--> recording-78ab860b-0f75-4832-8132-98a593b1fbb2.3gp  ( Uploaded on: Feb 27, 2023, 10:56:30 PM)
+Category: "Helpful words" - Word: "Yes" has recording files in the following 2 filenames and upload dates:
+-> 1) recording-84b50b74-f593-41a4-9fcf-92f9853587b5.3gp  ( Uploaded on: Apr 4, 2023, 11:09:27 PM) - Contributor: Antria Pan (female)
+-> 2) recording-dce420bf-bd3f-45bd-af1f-324e0d2fe2e9.3gp  ( Uploaded on: Apr 4, 2023, 10:55:58 PM) - Contributor: Deftero onoma (female)
 
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-Category: "Farming Techniques" - Word: "Storm" has recording files in the following 1 filename and upload date:
--> recording-9a0e420f-7085-4049-8fa1-baaa86a016e5.3gp  ( Uploaded on: Mar 7, 2023, 11:12:18 AM)
-
-
----------------------------------------------------------------------------------------------------------------------------
-
-Category: "Days of the week" - Word: "Corn" has recording files in the following 1 filename and upload date:
--> recording-2d02b789-3790-4572-9fcb-c07150d9ea76.3gp  ( Uploaded on: Mar 7, 2023, 11:12:21 AM)
-
-
----------------------------------------------------------------------------------------------------------------------------
-
-Category: "Days of the week" - Word: "Cowpea" has recording files in the following 1 filename and upload date:
--> recording-f501c92a-8f8e-4cd2-a83d-386c22665f24.3gp  ( Uploaded on: Feb 28, 2023, 5:09:37 PM)
+Category: "Helpful words" - Word: "No" has recording files in the following 4 filenames and upload dates:
+-> 1) recording-1ab9f4a8-1883-487c-9a54-4d0c9e83c6f1.3gp  ( Uploaded on: Apr 4, 2023, 11:09:30 PM) - Contributor:  (female)
+-> 2) recording-2effbe41-4e25-4cb8-beb4-af545eb86196.3gp  ( Uploaded on: Apr 4, 2023, 11:09:29 PM) - Contributor: Antria Pan (female)
+-> 3) recording-54375e23-df53-4150-8a69-55b55d593576.3gp  ( Uploaded on: Apr 4, 2023, 10:55:59 PM) - Contributor: Deftero onoma (female)
+-> 4) recording-fea0dfd6-5041-4a48-9a63-46c8c9635ad6.3gp  ( Uploaded on: Apr 4, 2023, 11:09:32 PM) - Contributor: Antria (female)
 
 
 ---------------------------------------------------------------------------------------------------------------------------

@@ -137,6 +137,8 @@ const UploadPage = () => {
           fileName: item.fileName,
           categoryID: item.categoryID,
           wordID: item.wordID,
+          author: item.author,
+          gender: item.gender,
         }));
 
         setData(audioFiles);

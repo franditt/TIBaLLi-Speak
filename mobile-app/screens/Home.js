@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View, Modal } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Modal,
+  TextInput,
+  ScrollView,
+} from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import RadioGroup from "react-native-radio-buttons-group";
 import RecordingSection from "./Components/RecordingSection-1word";
@@ -32,14 +39,36 @@ const DropdownComponent = () => {
       value: "one-word",
       color: "#00357B",
       selected: "true",
+      key: "one-word",
     },
     {
       id: "2",
       label: "List",
       value: "one-category",
       color: "#00357B",
+      key: "one-category",
     },
   ]);
+  let [selectedGenderRadioButton, setSelectedGenderRadioButton] = useState("");
+
+  const [radioButtonsGender, setRadioButtonsGender] = useState([
+    { id: "1", label: "Male", value: "male", key: "male" },
+    { id: "2", label: "Female", value: "female", key: "female" },
+  ]);
+
+  const [name, setName] = useState("");
+
+  const onNameChange = (value) => {
+    setName(value);
+  };
+
+  const onPressGenderRadioButton = (value) => {
+    value.forEach((button) => {
+      if (button.selected) {
+        setSelectedGenderRadioButton(button.value);
+      }
+    });
+  };
 
   async function onPressRadioButton(radioButtonsArray) {
     if (valueDropdown2 != null && recordedWord) {
@@ -130,7 +159,54 @@ const DropdownComponent = () => {
   };
 
   return (
-    <View>
+    <ScrollView>
+      <View
+        style={[
+          { marginTop: 20, backgroundColor: "white" },
+          styles.containerDropdown,
+        ]}
+      >
+        <Text
+          style={{
+            fontSize: 16,
+            marginTop: 10,
+            color: "#00357B",
+            fontWeight: "bold",
+          }}
+        >
+          1. Fill your details:
+        </Text>
+
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Text style={{ marginRight: 10 }}>Name:</Text>
+          <TextInput
+            style={{
+              borderColor: "#00357B",
+              borderWidth: 1,
+              borderRadius: 5,
+              padding: 5,
+              flex: 1,
+            }}
+            onChangeText={onNameChange}
+            value={name}
+          />
+
+          <View style={{ marginLeft: 0 }}>
+            <RadioGroup
+              radioButtons={radioButtonsGender}
+              onPress={onPressGenderRadioButton}
+              layout="column"
+              containerStyle={{ marginLeft: 10 }}
+              buttonContainerStyle={{
+                marginRight: 10,
+                alignSelf: "flex-start",
+              }}
+              buttonStyle={{ marginRight: 10 }}
+              labelStyle={{ marginRight: 10 }}
+            />
+          </View>
+        </View>
+      </View>
       <View
         style={{
           flexDirection: "column",
@@ -147,7 +223,7 @@ const DropdownComponent = () => {
               fontWeight: "bold",
             }}
           >
-            1. Select your recording option:
+            2. Select your recording option:
           </Text>
         </View>
         <View>
@@ -169,7 +245,7 @@ const DropdownComponent = () => {
               fontWeight: "bold",
             }}
           >
-            2. Select your recording category:
+            3. Select your recording category:
           </Text>
         </View>
         <Dropdown
@@ -210,7 +286,7 @@ const DropdownComponent = () => {
                 fontWeight: "bold",
               }}
             >
-              3. Select the word that you want to record:
+              4. Select the word that you want to record:
             </Text>
           </View>
           <Dropdown
@@ -253,7 +329,7 @@ const DropdownComponent = () => {
                   fontWeight: "bold",
                 }}
               >
-                3. Record the selected list of words and submit them:
+                4. Record the selected list of words and submit them:
               </Text>
             </View>
             <RecordingSectionCategory
@@ -262,6 +338,8 @@ const DropdownComponent = () => {
               wordValue={findLabel2(valueDropdown2)}
               wordID={valueDropdown2}
               setSubmitedWord={setSubmitedWord}
+              name={name}
+              gender={selectedGenderRadioButton}
             />
           </View>
         )}
@@ -278,7 +356,7 @@ const DropdownComponent = () => {
                   fontWeight: "bold",
                 }}
               >
-                4. Record the selected word and submit it:
+                5. Record the selected word and submit it:
               </Text>
               <View
                 style={{
@@ -308,6 +386,8 @@ const DropdownComponent = () => {
               categoryID={valueDropdown1}
               setRecorded={setRecorded}
               setSubmitedWord={setSubmitedWord}
+              name={name}
+              gender={selectedGenderRadioButton}
             />
           </View>
         )}
@@ -324,7 +404,7 @@ const DropdownComponent = () => {
           descriptionText="If you leave the page without saving the recording your progress will be lost. Finish the recording and save them before changing selection option."
         />
       </Modal>
-    </View>
+    </ScrollView>
   );
 };
 

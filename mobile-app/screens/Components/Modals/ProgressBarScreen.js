@@ -50,16 +50,6 @@ const ProgressBarScreen = (props) => {
     setloadingBarScreen(true);
     checkSavePermission();
     props.checkBoxes.forEach(UploadData);
-    //setloadingBarScreen(false);
-    // setsuccesfulScreen(true);
-    await new Promise((resolve) => setTimeout(resolve, 5000)); // add an additional delay
-    if (havingAnError) {
-      setloadingBarScreen(false);
-      setfailureScreen(true);
-    } else {
-      setloadingBarScreen(false);
-      setsuccesfulScreen(true);
-    }
   }
 
   async function printDirectoryFiles(directoryName) {
@@ -91,13 +81,27 @@ const ProgressBarScreen = (props) => {
     );
     const response = await fetch(props.dataArray[index].file);
     const blob = await response.blob();
-    uploadBytes(fileRef, blob)
+    console.log(props.dataArray[index].gender);
+    console.log(props.dataArray[index].author);
+    const metadata = {
+      customMetadata: {
+        author: props.dataArray[index].author,
+        gender: props.dataArray[index].gender,
+      },
+    };
+
+    uploadBytes(fileRef, blob, metadata)
       .then(() => {
         deleteFromJSONFile("RecordingsPhone.json", props.dataArray[index].ID);
         deleteFile(props.dataArray[index].fileName);
+        setloadingBarScreen(false);
+        setsuccesfulScreen(true);
       })
       .catch((error) => {
         sethavingAnError(true);
+        console.log(error);
+        setloadingBarScreen(false);
+        setfailureScreen(true);
       });
   }
 

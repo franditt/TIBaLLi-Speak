@@ -195,6 +195,8 @@ const RecordingSectionManyWord = (props) => {
             categoryID: recording.categoryID,
             wordID: recording.wordID,
             wordName: recording.wordName,
+            author: recording.author,
+            gender: recording.gender,
           },
         });
         lastID = newID;
@@ -369,6 +371,8 @@ const RecordingSectionManyWord = (props) => {
       categoryID: props.categoryID,
       wordID: words[props.categoryID][index].value,
       wordName: words[props.categoryID][index].label,
+      author: props.name,
+      gender: props.gender,
     };
     setRecordings(updatedRecordings);
   }

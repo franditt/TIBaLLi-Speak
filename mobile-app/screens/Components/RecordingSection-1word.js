@@ -6,6 +6,7 @@ import * as MediaLibrary from "expo-media-library";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { StyleSheet, Text, View, Modal } from "react-native";
 import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
+import { FillEmptyWord } from "./Modals/FillEmptyWord.js";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
 
 const RecordingSection1Word = (props) => {
@@ -30,6 +31,19 @@ const RecordingSection1Word = (props) => {
 
   const changeModalVisibleEmptySubmit = (bool) => {
     setisModalVisibleEmptySubmit(bool);
+  };
+
+  const [isModalVisibleEmptyFill, setisModalVisibleEmptyFill] = useState(false);
+
+  const changeModalVisibleEmptyFill = (bool) => {
+    setisModalVisibleEmptyFill(bool);
+  };
+
+  const setDataEmptyFill = (data) => {
+    setisModalVisibleEmptyFill(data);
+    if (data == "Return") {
+      changeModalVisibleEmptyFill(false);
+    }
   };
 
   const setDataEmptySubmit = (data) => {
@@ -111,6 +125,8 @@ const RecordingSection1Word = (props) => {
             categoryID: recording.categoryID,
             wordID: recording.wordID,
             wordName: recording.wordName,
+            author: recording.author,
+            gender: recording.gender,
           },
         });
         lastID = newID;
@@ -124,6 +140,12 @@ const RecordingSection1Word = (props) => {
 
   async function handleSave(index) {
     checkSavePermission();
+    if (props.name === "" || props.gender === "") {
+      console.log("gender" + props.gender);
+      console.log(props.name);
+      changeModalVisibleEmptyFill(true);
+      return;
+    }
     if (recordings[index] == undefined) {
       changeModalVisibleEmptySubmit(true);
       return;
@@ -242,6 +264,8 @@ const RecordingSection1Word = (props) => {
       categoryID: props.categoryID,
       wordID: props.wordID,
       wordName: props.wordValue,
+      author: props.name,
+      gender: props.gender,
     };
     setRecordings(updatedRecordings);
     props.setRecorded(true);
@@ -320,6 +344,19 @@ const RecordingSection1Word = (props) => {
           setData={setDataEmptySubmit}
           headerText="Submitting empty recording"
           descriptionText="We're sorry, but your submission cannot be processed as it appears to be an empty recording. Please record the word and try again."
+        />
+      </Modal>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalVisibleEmptyFill}
+        nRequestClose={() => changeModalVisibleEmptyFill(false)}
+      >
+        <FillEmptyWord
+          changeModalVisible={changeModalVisibleEmptyFill}
+          setData={setDataEmptyFill}
+          headerText="Please fill your details"
+          descriptionText="We're sorry, but your submission cannot be processed without filling your details. Please fill your details and try again."
         />
       </Modal>
       <Modal
