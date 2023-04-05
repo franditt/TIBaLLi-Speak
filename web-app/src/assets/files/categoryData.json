@@ -1,24 +1,4 @@
 [
-  { "label": "Precipitation Intensities", "value": "1" },
-  { "label": "Farming Techniques", "value": "2" },
-  { "label": "Seeds", "value": "3" },
-  { "label": "Months of the year", "value": "4" },
-  { "label": "Numbers", "value": "5" },
-  { "label": "Seasons", "value": "6" },
-  { "label": "Time of day", "value": "7" },
-  { "label": "Dates and years", "value": "8" },
-  { "label": "Geographical terms", "value": "9" },
-  { "label": "Towns/Cities in Ghana", "value": "10" },
-  { "label": "Regions in Ghana", "value": "11" },
-  { "label": "Temperature", "value": "12" },
-  { "label": "Heat Levels", "value": "13" },
-  { "label": "Humidity", "value": "14" },
-  { "label": "Wind", "value": "15" },
-  { "label": "Clouds", "value": "16" },
-  { "label": "Atmospheric Conditions", "value": "17" },
-  { "label": "Natural Phenomena", "value": "18" },
-  { "label": "Colours", "value": "19" },
-  { "label": "Celestial events", "value": "20" },
-  { "label": "Days of the week", "value": "21" },
-  { "label": "Helpful words", "value": "22" }
+  { "label": "Numbers", "value": "1" },
+  { "label": "Helpful words", "value": "2" }
 ]
