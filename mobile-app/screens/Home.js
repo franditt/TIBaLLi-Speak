@@ -178,7 +178,7 @@ const DropdownComponent = () => {
         </Text>
 
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text style={{ marginRight: 10 }}>Name:</Text>
+          <Text style={{ marginRight: 10 }}>Nickname:</Text>
           <TextInput
             style={{
               borderColor: "#00357B",
