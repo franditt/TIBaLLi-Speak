@@ -471,7 +471,7 @@ export default function Profile() {
         <section className="relative py-16 bg-blueGray-200">
           <div className="container mx-auto px-4">
             <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-xl rounded-lg -mt-64">
-              <div className="px-6">
+              <div className="px-12">
                 <div className="flex flex-wrap justify-center">
                   <div className="w-full lg:w-3/12 px-4 lg:order-2 flex justify-center">
                     <div className="relative">
@@ -560,7 +560,10 @@ export default function Profile() {
                   </div>
                 )}
 
-                <div className="containerRadioButton">
+                <div
+                  className="containerRadioButton"
+                  style={{ marginBottom: "5%" }}
+                >
                   <div
                     style={{
                       marginTop: 20,
@@ -593,7 +596,7 @@ export default function Profile() {
                         paddingRight: "15px",
                       }}
                     >
-                      <span style={{ marginRight: 10 }}>Name:</span>
+                      <span style={{ marginRight: 10 }}>Nickname:</span>
                       <input
                         type="text"
                         style={{

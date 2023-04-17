@@ -2,6 +2,8 @@ import React from "react";
 
 import Navbar from "components/Navbars/AuthNavbar.js";
 import Footer from "components/Footers/Footer.js";
+import Grid from "@mui/material/Grid";
+import "./aboutUs.css"; // import CSS file here
 
 export default function Profile() {
   return (
@@ -55,81 +57,95 @@ export default function Profile() {
                       />
                     </div>
                   </div>
-                  <div className="w-full lg:w-4/12 px-4 lg:order-3 lg:text-right lg:self-center">
-                    <div className="py-6 px-3 mt-32 sm:mt-0">
-                      <button
-                        className="bg-lightBlue-500 active:bg-lightBlue-600 uppercase text-white font-bold hover:shadow-md shadow text-xs px-4 py-2 rounded outline-none focus:outline-none sm:mr-2 mb-1 ease-linear transition-all duration-150"
-                        type="button"
-                      >
-                        Connect
-                      </button>
-                    </div>
-                  </div>
-                  <div className="w-full lg:w-4/12 px-4 lg:order-1">
-                    <div className="flex justify-center py-4 lg:pt-4 pt-8">
-                      <div className="mr-4 p-3 text-center">
-                        <span className="text-xl font-bold block uppercase tracking-wide text-blueGray-600">
-                          22
-                        </span>
-                        <span className="text-sm text-blueGray-400">
-                          Friends
-                        </span>
-                      </div>
-                      <div className="mr-4 p-3 text-center">
-                        <span className="text-xl font-bold block uppercase tracking-wide text-blueGray-600">
-                          10
-                        </span>
-                        <span className="text-sm text-blueGray-400">
-                          Photos
-                        </span>
-                      </div>
-                      <div className="lg:mr-4 p-3 text-center">
-                        <span className="text-xl font-bold block uppercase tracking-wide text-blueGray-600">
-                          89
-                        </span>
-                        <span className="text-sm text-blueGray-400">
-                          Comments
-                        </span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-                <div className="text-center mt-12">
+                <div className="text-center mt-24">
                   <h3 className="text-4xl font-semibold leading-normal mb-2 text-blueGray-700 mb-2">
-                    Jenna Stones
+                    TIBaLLi: Making AI Work for Internet Inclusiveness in the
+                    Global South
                   </h3>
-                  <div className="text-sm leading-normal mt-0 mb-2 text-blueGray-400 font-bold uppercase">
-                    <i className="fas fa-map-marker-alt mr-2 text-lg text-blueGray-400"></i>{" "}
-                    Los Angeles, California
-                  </div>
-                  <div className="mb-2 text-blueGray-600 mt-10">
-                    <i className="fas fa-briefcase mr-2 text-lg text-blueGray-400"></i>
-                    Solution Manager - Creative Tim Officer
-                  </div>
-                  <div className="mb-2 text-blueGray-600">
-                    <i className="fas fa-university mr-2 text-lg text-blueGray-400"></i>
-                    University of Computer Science
-                  </div>
                 </div>
-                <div className="mt-10 py-10 border-t border-blueGray-200 text-center">
-                  <div className="flex flex-wrap justify-center">
-                    <div className="w-full lg:w-9/12 px-4">
-                      <p className="mb-4 text-lg leading-relaxed text-blueGray-700">
-                        An artist of considerable range, Jenna the name taken by
-                        Melbourne-raised, Brooklyn-based Nick Murphy writes,
-                        performs and records all of his own music, giving it a
-                        warm, intimate feel with a solid groove structure. An
-                        artist of considerable range.
-                      </p>
-                      <a
-                        href="#pablo"
-                        className="font-normal text-lightBlue-500"
-                        onClick={(e) => e.preventDefault()}
+                <div className="mt-6 border-blueGray-200 text-center">
+                  <Grid
+                    container
+                    spacing={2}
+                    columns={16}
+                    className="flex flex-wrap justify-center"
+                  >
+                    <Grid item xs={16} sm={16} md={8} lg={8} xl={8}>
+                      <div
+                        className="w-full lg:w-1/2 px-4 flex items-center"
+                        style={{ margin: "auto" }}
                       >
-                        Show more
-                      </a>
-                    </div>
+                        <p
+                          className="mb-4 text-lg leading-relaxed text-blueGray-700"
+                          style={{ textAlign: "justify" }}
+                        >
+                          The TIBaLLi project aims to deliver a novel and
+                          participatory AI method that can deal with many
+                          "small" local languages in spoken form. This project
+                          uses crowd-sourcing and field experimentation to
+                          develop a new approach to participatory AI that is
+                          especially relevant for the Global South.
+                        </p>
+                      </div>
+                    </Grid>
+                    <Grid item xs={16} sm={16} md={8} lg={8} xl={8}>
+                      <div className="w-full lg:w-1/2 px-4">
+                        <img
+                          src={
+                            require("assets/img/background-image-Ghana.jpeg")
+                              .default
+                          }
+                          alt="Field of Ghana"
+                          className="w-full"
+                          style={{ width: "80%", margin: "auto" }}
+                        />
+                      </div>
+                    </Grid>
+                  </Grid>
+                  <div className="text-center py-10">
+                    <h5 className="text-2xl font-semibold leading-normal mb-2 text-blueGray-700 mb-2">
+                      Future Applications of TIBaLLi Project:
+                    </h5>
                   </div>
+                  <Grid
+                    container
+                    spacing={2}
+                    columns={16}
+                    className="flex flex-wrap justify-center"
+                  >
+                    <Grid item xs={16} sm={16} md={8} lg={8} xl={8}>
+                      <div className="w-full lg:w-1/2 px-4">
+                        <img
+                          src={
+                            require("assets/img/background-image-Ghana2.jpeg")
+                              .default
+                          }
+                          alt="People in Ghana"
+                          className="w-full"
+                          style={{ width: "80%", margin: "auto" }}
+                        />
+                      </div>
+                    </Grid>
+                    <Grid item xs={16} sm={16} md={8} lg={8} xl={8}>
+                      <div
+                        className="w-full lg:w-1/2 px-4 flex items-center"
+                        style={{ margin: "auto" }}
+                      >
+                        <p
+                          className="mb-4 text-lg leading-relaxed text-blueGray-700"
+                          style={{ textAlign: "justify" }}
+                        >
+                          The TIBaLLi project will also explore new ways to
+                          deliver information in speech and local languages to
+                          communities beyond the current boundaries of the
+                          internet. This will help bridge the digital divide in
+                          low-resource environments and empower local businesses
+                          and enterprises in the Global South.
+                        </p>
+                      </div>
+                    </Grid>
+                  </Grid>
                 </div>
               </div>
             </div>
