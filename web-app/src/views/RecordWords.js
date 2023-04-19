@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 import "./recordWords.css"; // import CSS file here
@@ -115,7 +115,6 @@ export default function Profile() {
   const [wordValueID, setWordValueID] = useState(0);
 
   let [selectedGenderRadioButton, setSelectedGenderRadioButton] = useState("");
-
   const [radioButtonsGender, setRadioButtonsGender] = useState([
     { id: "1", label: "Male", value: "male", key: "male", selected: false },
     {
@@ -166,6 +165,10 @@ export default function Profile() {
       setHaveRecordingList(false);
     }
   };
+
+  useEffect(() => {
+    setValue2(null); // Set the value of the second dropdown to null when the first dropdown value changes
+  }, [CategoryID]);
 
   const [showErrorModal, setShowErrorModal] = useState(false);
 
@@ -221,7 +224,7 @@ export default function Profile() {
       "recordings/Category" +
       CategoryID +
       "/Word" +
-      wordValueID +
+      words_list_cat[CategoryID][index].value +
       "/" +
       filename +
       ".wav";
@@ -237,7 +240,13 @@ export default function Profile() {
 
       try {
         // Set up an event listener to track the progress of the upload
-        const uploadTask = uploadBytesResumable(storageRef, blob);
+        const metadata = {
+          customMetadata: {
+            author: nameUser,
+            gender: selectedGenderRadioButton,
+          },
+        };
+        const uploadTask = uploadBytesResumable(storageRef, blob, metadata);
         uploadTask.on(
           "state_changed",
           (snapshot) => {
@@ -266,8 +275,14 @@ export default function Profile() {
       progressBar.classList.remove("makeItUnvisible");
 
       try {
+        const metadata = {
+          customMetadata: {
+            author: nameUser,
+            gender: selectedGenderRadioButton,
+          },
+        };
         // Set up an event listener to track the progress of the upload
-        const uploadTask = uploadBytesResumable(storageRef, blob);
+        const uploadTask = uploadBytesResumable(storageRef, blob, metadata);
         uploadTask.on(
           "state_changed",
           (snapshot) => {
@@ -295,7 +310,17 @@ export default function Profile() {
                 "recording-file-list-categories"
               );
               recordingFile.style.display = "none";
-              setIndex(index + 1);
+              let keys = Object.keys(words_list_cat[CategoryID]);
+
+              if (keys && keys.length > 0) {
+                let megethos = keys.length;
+                if (index === megethos - 1) {
+                  // modal that all the recordings are uploaded
+                  setShowEndSkipModal(true);
+                } else {
+                  setIndex(index + 1);
+                }
+              }
             }, 2000);
           }
         );
@@ -405,7 +430,11 @@ export default function Profile() {
       container1Word.remove();
     }
     if (event.target.value === "option2") {
+      setIndex(0);
+      //  setWordValueID(0);
       setEnableFunction(false);
+      if (CategoryID !== null)
+        setWordValue(words_list_cat[CategoryID][0].label);
     } else if (event.target.value === "option1") {
       setEnableFunctionList(false);
     }
@@ -424,8 +453,9 @@ export default function Profile() {
       containerList.remove();
       setHaveRecordingList(false);
     }
-    if (index + 1 !== words_list_cat[CategoryID].length) setIndex(index + 1);
-    else {
+    if (index + 1 !== words_list_cat[CategoryID].length) {
+      setIndex(index + 1);
+    } else {
       //modal for congratulating for recording all the words
       setShowEndSkipModal(true);
     }
@@ -703,10 +733,29 @@ export default function Profile() {
                             setValue(newValue);
                             setIndex(0);
                             setWordValueID(0);
+                            setWordValue(
+                              words_list_cat[newValue.value][0].label
+                            );
                           }}
                           inputValue={categoryValue}
                           onInputChange={(event, newcategoryValue) => {
+                            setIndex(0);
                             setcategoryValue(newcategoryValue);
+                            setWordValueID(0);
+                            const keys = Object.keys(category_list);
+
+                            if (keys && keys.length > 0) {
+                              let megethos = keys.length; // Output: 2
+
+                              for (let i = 0; i < megethos; i++) {
+                                if (
+                                  category_list[i].label === newcategoryValue
+                                ) {
+                                  setCategoryID(category_list[i].value);
+                                  break; // Stop the loop once the word is found
+                                }
+                              }
+                            }
                           }}
                           id="controllable-states-demo"
                           options={category_list.sort((a, b) =>
@@ -772,15 +821,16 @@ export default function Profile() {
                                     words_list_cat[CategoryID][i].label ===
                                     newWordValue
                                   ) {
+                                    setIndex(i);
                                     setWordValueID(i);
                                     break; // Stop the loop once the word is found
                                   }
                                 }
                               }}
                               id="controllable-states-demo"
-                              options={words_list
-                                .filter((word) => word.category === CategoryID)
-                                .sort((a, b) => a.label.localeCompare(b.label))}
+                              options={words_list.filter(
+                                (word) => word.category === CategoryID
+                              )}
                               getOptionLabel={(option) => option.label} // specify the label property
                               sx={{ width: 300 }}
                               renderInput={(params) => (
