@@ -624,6 +624,7 @@ export default function Profile() {
                         alignItems: "center",
                         margin: "auto",
                         paddingRight: "15px",
+                        paddingBottom: "15px",
                       }}
                     >
                       <span style={{ marginRight: 10 }}>Nickname:</span>
@@ -646,6 +647,7 @@ export default function Profile() {
                         display: "flex",
                         alignItems: "center",
                         margin: "auto",
+                        paddingBottom: "15px",
                       }}
                     >
                       {radioButtonsGender.map((radioButton, index) => (
