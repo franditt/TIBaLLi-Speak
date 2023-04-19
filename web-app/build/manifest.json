@@ -1,7 +1,7 @@
 {
   "short_name": "Dagbani Speak",
   "name": "TIBaLLi Project : Making AI Work for Internet Inclusiveness in the Global South",
- "icons": [
+  "icons": [
     {
       "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
