@@ -134,12 +134,20 @@ const CustomDrawer = (props) => {
             }}
           >
             <TouchableOpacity
-              onPress={() => Linking.openURL("https://www.google.com")}
+              onPress={() =>
+                Linking.openURL(
+                  "https://dagbani-speak.web.app/PrivacyPolicyPage#mitLicense"
+                )
+              }
             >
               <Text style={{ fontSize: 13 }}>MIT License</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => Linking.openURL("https://www.google.com")}
+              onPress={() =>
+                Linking.openURL(
+                  "https://dagbani-speak.web.app/PrivacyPolicyPage#termsAndConditions"
+                )
+              }
             >
               <Text style={{ fontSize: 13 }}>Terms & Conditions</Text>
             </TouchableOpacity>
@@ -205,9 +213,10 @@ function App() {
 const onShare = async () => {
   try {
     const result = await Share.share({
-      message: "Check out this cool app! https://www.google.com",
-      title: "The croudsourcing App",
-      url: "https://www.google.com",
+      message:
+        "Hey, I wanted to share this cool app called 'Dagbani Speak' with you. It's a crowdsourcing app that collects voice recordings and transcriptions of Dagbani words and phrases to improve automatic speech recognition and voice-to-text technology! https://dagbani-speak.web.app/",
+      title: "Dagbani Speak",
+      url: "https://dagbani-speak.web.app/",
     });
     if (result.action === Share.sharedAction) {
       console.log("Shared successfully");
