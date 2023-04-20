@@ -10,17 +10,18 @@ import { initializeApp } from "firebase/app";
 // import {...} from "firebase/functions";
 // import {...} from "firebase/storage";
 
-import { getStorage} from 'firebase/storage'; 
+import { getStorage } from "firebase/storage";
 //import firebase from "firebase";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyC2uwiOC5jArHvc9U97m_79Q_3Kjklzppc",
-  authDomain: "tiballimobileappfilesonline.firebaseapp.com",
-  projectId: "tiballimobileappfilesonline",
-  storageBucket: "tiballimobileappfilesonline.appspot.com",
-  messagingSenderId: "35444667183",
-  appId: "1:35444667183:web:87c8cd4476126d9bebe7da"
+  apiKey: "AIzaSyAQfYpEKoWjaPImkksc0faxinNt8w2AFY4",
+  authDomain: "dagbani-speak.firebaseapp.com",
+  projectId: "dagbani-speak",
+  storageBucket: "dagbani-speak.appspot.com",
+  messagingSenderId: "50787431669",
+  appId: "1:50787431669:web:8a9e28a5b0e45d813c41bc",
+  measurementId: "G-CY8Z032BHK",
 };
 
 // Initialize Firebase
