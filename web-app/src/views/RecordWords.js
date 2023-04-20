@@ -441,6 +441,7 @@ export default function Profile() {
     setSelectedOption(event.target.value);
   };
 
+  console.log(selectedOption + "fdsfds");
   //FUNCTIONS
   const handleSkip = (index) => {
     const container1Word = document.getElementById("container1Word");
@@ -456,8 +457,9 @@ export default function Profile() {
     if (index + 1 !== words_list_cat[CategoryID].length) {
       setIndex(index + 1);
     } else {
-      //modal for congratulating for recording all the words
       setShowEndSkipModal(true);
+
+      //modal for congratulating for recording all the words
     }
   };
 
@@ -555,15 +557,18 @@ export default function Profile() {
                         &times;
                       </span>
                       <div className="modalSuc1Word-header">
-                        <i className="fas fa-check-circle"></i>
+                        <i
+                          className="fas fa-exclamation-circle"
+                          style={{ color: "orange" }}
+                        ></i>
 
-                        <h2>Congratulations!</h2>
+                        <h2>Empty Submission</h2>
                       </div>
                       <div className="modalSuc1Word-body">
                         <p>
-                          You have subit all the words of this selected
-                          category. You can record each word again or you can
-                          choose another category to continue recording.
+                          Cannot submit anything because no files have been
+                          recorded. Please select the category again and record
+                          some words and try again.
                         </p>
                       </div>
                     </div>
@@ -792,7 +797,9 @@ export default function Profile() {
                                 Attention User:
                               </span>{" "}
                               The recording audio is replaced with a new one
-                              each time the recording button is pressed. {" "}
+                              each time the recording button is pressed. In
+                              addition, the microphone permission on your device
+                              must be enabled for the words to be recorded.{" "}
                             </div>
                           </div>
                           <div className="content">
@@ -943,7 +950,9 @@ export default function Profile() {
                               </span>{" "}
                               Please finish recording in a category before
                               changing to another. Changing categories during a
-                              recording session may cause progress loss.
+                              recording session may cause progress loss. In
+                              addition, the microphone permission on your device
+                              must be enabled for the words to be recorded.
                             </span>
                           </div>
                           <div
