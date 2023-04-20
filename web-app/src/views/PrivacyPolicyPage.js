@@ -82,6 +82,7 @@ export default function PrivacyPolicyPage() {
                   </div>
                   <div className="py-10 flex flex-wrap justify-center border-t border-blueGray-200">
                     <div className="w-full lg:w-9/12 px-4 ">
+                      <a name="termsAndConditions"></a>
                       <h3 className="text-xl font-semibold leading-normal mb-2 text-blueGray-700 mb-2">
                         Terms and Conditions:{" "}
                       </h3>
@@ -154,13 +155,15 @@ export default function PrivacyPolicyPage() {
                             paddingLeft: "10px",
                           }}
                         >
-                          tiballi.project@gmail.com.
+                          tiballi.project@gmail.com
                         </a>
+                        .s
                       </p>
                     </div>
                   </div>
                   <div className="py-10 flex flex-wrap justify-center border-t border-blueGray-200">
                     <div className="w-full lg:w-9/12 px-4 ">
+                      <a name="mitLicense"></a>
                       <h3 className="text-xl font-semibold leading-normal mb-2 text-blueGray-700 mb-2">
                         MIT License
                       </h3>
@@ -169,27 +172,26 @@ export default function PrivacyPolicyPage() {
                       </p>
                       <p className="mb-4 text-lg leading-relaxed text-blueGray-700 justified-text">
                         Permission is hereby granted, free of charge, to any
-                        person obtaining a copy of this software and associated
-                        documentation files (the "Software"), to deal in the
-                        Software without restriction, including without
-                        limitation the rights to use, copy, modify, merge,
-                        publish, distribute, sublicense, and/or sell copies of
-                        the Software, and to permit persons to whom the Software
-                        is furnished to do so, subject to the following
-                        conditions: The above copyright notice and this
-                        permission notice shall be included in all copies or
-                        substantial portions of the Software.
+                        person obtaining a copy of this system and associated
+                        documentation files, to deal in the system without
+                        restriction, including without limitation the rights to
+                        use, copy, modify, merge, publish, distribute,
+                        sublicense, and/or sell copies of the system, and to
+                        permit persons to whom the system is furnished to do so,
+                        subject to the following conditions: The above copyright
+                        notice and this permission notice shall be included in
+                        all copies or substantial portions of the system.
                       </p>{" "}
                       <p className="mb-4 text-lg leading-relaxed text-blueGray-700 justified-text">
-                        The software is provided "as is", without warranty of
-                        any kind, express or implied, including but not limited
-                        to the warranties of merchantability, fitness for a
+                        The system is provided "as is", without warranty of any
+                        kind, express or implied, including but not limited to
+                        the warranties of merchantability, fitness for a
                         particular purpose and noninfringement. In no event
                         shall the authors or copyright holders be liable for any
                         claim, damages or other liability, whether in an action
                         of contract, tort or otherwise, arising from, out of or
-                        in connection with the software or the use or other
-                        dealings in the software.
+                        in connection with the system or the use or other
+                        dealings in the system.
                       </p>
                     </div>
                   </div>
