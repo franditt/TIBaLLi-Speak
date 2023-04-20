@@ -487,3 +487,7 @@ margin-left: 0px;}
 #loadingBar{
   text-align: center;
 }
+
+.justified-text{
+  text-align: justify;
+}

@@ -31,6 +31,9 @@ export default function Footer() {
               <div className="text-sm text-blueGray-500 font-semibold py-1">
                 Copyright © {new Date().getFullYear()} Tiballi Project
               </div>
+              <div className="text-sm text-blueGray-500 font-semibold py-1">
+                <a href="./PrivacyPolicyPage">Privacy Policy</a>
+              </div>
             </div>
           </div>
         </div>

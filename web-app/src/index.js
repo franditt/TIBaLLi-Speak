@@ -7,12 +7,12 @@ import "assets/styles/tailwind.css";
 
 import Home from "views/RecordWords";
 import AboutUs from "views/AboutUs";
-import UploadRecordings from "views/Upload-Recordings";
+import PrivacyPolicyPage from "views/PrivacyPolicyPage";
 
 ReactDOM.render(
   <BrowserRouter>
     <Switch>
-      <Route path="/upload-recordings" exact component={UploadRecordings} />
+      <Route path="/PrivacyPolicyPage" exact component={PrivacyPolicyPage} />
       <Route path="/about-us" exact component={AboutUs} />
       <Route path="/" exact component={Home} />
       {/* add redirect for first page */}

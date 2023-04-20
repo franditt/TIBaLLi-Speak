@@ -1,6 +1,6 @@
 {
   "projects": {
-    "default": "tiballimobileappfilesonline",
+    "default": "dagbani-speak",
     "dagbani-speak": "dagbani-speak"
   },
   "targets": {},
