@@ -441,7 +441,7 @@ const UploadPage = () => {
           changeModalVisible={changeModalDeleteRecording}
           setData={setDataModalDeleteRecording}
           headerText="Remove Selected Recording"
-          descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
+          descriptionText="WARNING: Are you sure you want to permanently delete this recording?"
         />
       </Modal>
       <Modal
@@ -456,7 +456,7 @@ const UploadPage = () => {
           checkBoxes={checkedIndexes}
           dataArray={data}
           headerText="Progress bar"
-          descriptionText="WARNING: Are you sure you want to permanetly delete this recording?"
+          descriptionText="WARNING: Are you sure you want to permanently delete this recording?"
         />
       </Modal>
     </ScrollView>

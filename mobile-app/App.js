@@ -79,10 +79,7 @@ const CustomDrawer = (props) => {
       </View>
 
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: "#ccc" }}>
-        <TouchableOpacity
-          onPress={() => {}}
-          style={{ paddingVertical: 5, alignItems: "center" }}
-        >
+        <View style={{ paddingVertical: 5, alignItems: "center" }}>
           <View
             style={{
               padding: 20,
@@ -152,7 +149,7 @@ const CustomDrawer = (props) => {
               <Text style={{ fontSize: 13 }}>Terms & Conditions</Text>
             </TouchableOpacity>
           </View>
-        </TouchableOpacity>
+        </View>
       </View>
     </View>
   );

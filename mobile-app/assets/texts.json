@@ -17,7 +17,7 @@
       "option2": "List",
       "categoryTitle": "Select your recording category",
       "wordTitle": "Select the word that you want to record",
-      "selectedTitle":"Record the selected word and submit it"
+      "selectedTitle": "Record the selected word and submit it"
     },
     "Screen1b": {
       "optionsTitle": "Record the selected list of words and submit them",
@@ -25,33 +25,33 @@
       "desclamerDescription": "Please finish recording in a category before changing to another. Changing categories during a reording session may cause progress loss."
     },
     "RecordingOptions": {
-      "start":"Start Recording",
-      "save":"Save the recording",
+      "start": "Start Recording",
+      "save": "Save the recording",
       "record": "Record Again",
       "stop": "Stop Recording",
       "message": "You are currently recording...",
-      "play":"PLAY",
+      "play": "PLAY",
       "skip": "Skip the word",
-      "saveAndContinue":"Save and Continue",
-      "finishAndSubmit":"Finish and Submit",
-      "search":"Search"
+      "saveAndContinue": "Save and Continue",
+      "finishAndSubmit": "Finish and Submit",
+      "search": "Search"
     },
     "PopUps": {
-      "msgSumbitTitle":"Submit your recording",
-      "msgSumbitDesc":"If you leave the page without saving the recording your progress will be lost. Finish the recording and save them before changing selection option.",
-      "msgSumbitTitleError":"Empty Submission",
+      "msgSumbitTitle": "Submit your recording",
+      "msgSumbitDesc": "If you leave the page without saving the recording your progress will be lost. Finish the recording and save them before changing selection option.",
+      "msgSumbitTitleError": "Empty Submission",
       "msgSumbitDescError": "Can not submit anything because no files have been recorded. Please select the category again and record some words and try again.",
-      "msgSumbitTitleSuc":"Saved Successfully",
-      "msgSumbitDescSuc":"Congratulations! Your recording has been saved sucessfully to your local device. You can now record more words or phrases, or you can visit the 'Upload Recordings' page to save your recordings online.",
-      "msgSumbitTitleDel":"Remove Selected Recording",
-      "msgSumbitDescDel":"WARNING: Are you sure you want to permanetly delete this recording?",
-      "msgSumbitTitleUpload":"Upload successful",
-      "msgSumbitDescUpload":"Congratulations! Your recordings have been successfully uploaded to the server.",
+      "msgSumbitTitleSuc": "Saved Successfully",
+      "msgSumbitDescSuc": "Congratulations! Your recording has been saved sucessfully to your local device. You can now record more words or phrases, or you can visit the 'Upload Recordings' page to save your recordings online.",
+      "msgSumbitTitleDel": "Remove Selected Recording",
+      "msgSumbitDescDel": "WARNING: Are you sure you want to permanently delete this recording?",
+      "msgSumbitTitleUpload": "Upload successful",
+      "msgSumbitDescUpload": "Congratulations! Your recordings have been successfully uploaded to the server.",
       "okay": "Okay",
       "cancel": "Cancel",
       "proceed": "Proceed",
-      "delete":"Delete",
-      "returnBack":"Return Back"
+      "delete": "Delete",
+      "returnBack": "Return Back"
     },
     "Screen2": {
       "description1": "All of your recordings are saved loally on your device and you can manage your recordings from the list below.",
@@ -63,30 +63,30 @@
       "uploadTheSelectedFiles": "Upload the selected files"
     },
     "UploadPage1": {
-    "okTitle": "OK connection",
-    "okDesc1": "You seem to have an active internet connection.",
-    "okDesc2": "We recommend a download speed of at least 3Mbps to upload recording to the server.",
-    "errTitle": "No connection",
-    "errDesc1": "You don't seem to have an active internet connection. Please check your connection and try again.",
-    "errDesc2": "We recommend a download speed of at least 3Mbps to upload recording to the server.",
-    "upload": "Upload",
-    "delete": "Delete",
-    "cancel": "Cancel",
-    "uploadTheSelectedFiles": "Upload the selected files"
+      "okTitle": "OK connection",
+      "okDesc1": "You seem to have an active internet connection.",
+      "okDesc2": "We recommend a download speed of at least 3Mbps to upload recording to the server.",
+      "errTitle": "No connection",
+      "errDesc1": "You don't seem to have an active internet connection. Please check your connection and try again.",
+      "errDesc2": "We recommend a download speed of at least 3Mbps to upload recording to the server.",
+      "upload": "Upload",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "uploadTheSelectedFiles": "Upload the selected files"
     },
     "UploadPage2": {
       "title": "Uploading files...",
       "okDesc": "Uploading will delete the files from your device and upload them to the loud for further use. Are you sure you want to proceed?",
       "cancel": "Cancel",
       "uploadFiles": "Upload files",
-      "uploadingTitle":"Uploading data to server. Please wait..."
+      "uploadingTitle": "Uploading data to server. Please wait..."
     },
     "Screen3": {
-    "title1": "Making AI Work for Internet Inclusiveness in the Global South",
-    "description1": "The TIBaLLi project aims to deliver a novel and participatory AI method that can deal with many 'small' local languages in spoken form. This project uses crowd-sourcing and field experimentation to develop a new approach to participatory AI that is especially relevant for the Global South.",
-    "title2": "Future Applications of TIBaLLi Project",
-    "description2": " The TIBaLLi project will also explore new ways to deliver information in speech and local languages to communities beyond the current boundaries of the internet. This will help bridge the digital divide in low-resource environments and empower local businesses and enterprises in the Global South."    
-  }
+      "title1": "Making AI Work for Internet Inclusiveness in the Global South",
+      "description1": "The TIBaLLi project aims to deliver a novel and participatory AI method that can deal with many 'small' local languages in spoken form. This project uses crowd-sourcing and field experimentation to develop a new approach to participatory AI that is especially relevant for the Global South.",
+      "title2": "Future Applications of TIBaLLi Project",
+      "description2": " The TIBaLLi project will also explore new ways to deliver information in speech and local languages to communities beyond the current boundaries of the internet. This will help bridge the digital divide in low-resource environments and empower local businesses and enterprises in the Global South."
+    }
   },
   "DAG": {
     "DrawerMenu": {
@@ -99,83 +99,82 @@
       "resources1": "MIT Laayɛnsi",
       "resources2": "Nyinimaŋa nɔnʼa",
       "account": "Niŋka tɔŋa"
-      },
-      "Screen1a": {
+    },
+    "Screen1a": {
       "optionsTitle": "N lɔ ni zɔ niŋ tɔŋa kpalŋma dɛɣa niŋ tu ka tuuma nanzɛŋ",
       "option1": "Bee",
       "option2": "Zɔŋa tɔŋa",
       "categoryTitle": "N lɔ ni zɔ niŋ tɔŋa kpalŋma dɛɣa niŋ tu ka tuuma nanzɛŋ",
       "wordTitle": "N lɔ ni tuuma nanzɛŋ ka yɛ ka ŋɔɣu dɛɣa",
-      "selectedTitle":"Yɛ ka ŋɔɣu dɛɣa ka kaŋaŋ bu nɔɣu ni kari ni yɛ ka tuuma nanzɛŋ."
-      },
-      "Screen1b": {
+      "selectedTitle": "Yɛ ka ŋɔɣu dɛɣa ka kaŋaŋ bu nɔɣu ni kari ni yɛ ka tuuma nanzɛŋ."
+    },
+    "Screen1b": {
       "optionsTitle": "Yɛ ka ŋɔɣu dɛɣa ka kaŋaŋ bu nɔɣu ni kari ni yɛ ka tuuma nanzɛŋ.",
       "desclamerTitle": "Yiɣla niŋ ka sɔŋa ni",
       "desclamerDescription": "Ka n lɔ ni zɔ niŋ tɔŋa kpalŋma dɛɣa niŋ tu ka tuuma nanzɛŋ, yɛ ka kaŋaŋ bu nɔɣu ni kari ni ka zɔŋa tɔŋa ka yi mɔni nɔɣu. Ka n lɔ ni zɔ niŋ tɔŋa kpalŋma dɛɣa niŋ tu kpari ni ka kaŋaŋ bu nɔɣu ka yɛ ka tuuma nanzɛŋ ka yi mɔni nɔɣu ni kari ni sɔŋa ni."
-      },
-      "RecordingOptions": {
-        "start": "Jilimi",
-        "save": "Huzu",
-        "record": "Lamba yɛnga",
-        "stop": "Kali",
-        "message": "Ka di ni yɛnga...",
-        "play": "Gba",
-        "skip": "Jukela sɔŋŋa",
-        "saveAndContinue": "Huzu kɔnte",
-        "finishAndSubmit": "Turu sɔŋŋa",
-        "search": "Lalim"
-        },
-        "PopUps": {
-        "msgSumbitTitle": "Turu sɔŋŋa kɔnte",
-        "msgSumbitDesc": "Ni ka bʋ mɔ yɛnga kala, n bʋ zɔɔ la nɔɔna yɛnga yi n tara. Fʋgalisi yɛnga yi kala, huzu ti n la tɔlga kɔnte yi",
-        "msgSumbitTitleError": "Lanbi saa ni ba ni ti ni tara",
-        "msgSumbitDescError": "Mba tara saa ni ba ni ti ni tara sabla yɛnga. Kʋntɛni kɔnte nɔɔna yi, yi ka kalasa, tɔn kʋntɛni tara.",
-        "msgSumbitTitleSuc": "Huzu tɔbʋ",
-        "msgSumbitDescSuc": "Ni zɔɔ la nɔɔna yɛnga yi n tara. Ni ka jumɔre la fɔɔ sukul la, ni tɔbʋ wuntɔ n bʋ ya ni yi, tab wuntɔ ni 'Upload Recordings' kɔn nɛɛma",
-        "msgSumbitTitleDel": "Jukela Sa'aka yɛnga yi",
-        "msgSumbitDescDel": "NIYI: Ni ka zama la Jukela sa'aka yɛnga yi tɔɔrɛ. Mu baga fa wɛɛ n'aa?",
-        "msgSumbitTitleUpload": "Sikula sukul la",
-        "msgSumbitDescUpload": "Ni ka tɔbʋɔ la nɔɔna yɛnga yi, ɔbi n tara yɛnga kala. Tɔbʋ tɔɔrɛ saa kala, ni ka yɛnga yi bɔbɔgɔ n tara kɔn nɛɛma",
-        "okay": "A",
-        "cancel": "Jukela",
-        "proceed": "Jukela",
-        "delete": "Jukela",
-        "returnBack": "Jukela"
-        },
-        "Screen2": {
-          "description1": "Zibliga yɛnga zɔŋɔɔ bi taa ka tiŋi daa kuri ni, ni ka tuma zibliga zɔɔŋ ni ka yɛnga saa tiŋŋi ni yaa",
-          "description2": "Ni ka guma zibliga zɔŋ ni ka tuma zibliga la nɔɔna yɛnga ka zɔɔŋ bʋ ka biyɛnɛŋ yʋɔ ka kɔɔnɛ.",
-          "recording": "Zibliga",
-          "recordedWord": "Zibliga kuri",
-          "delete": "Tɔŋɔrɛ",
-          "play": "Gba",
-          "uploadTheSelectedFiles": "Tuma ka biyɛnɛŋ yi zɔŋ"
-          },
-          "UploadPage1": {
-          "okTitle": "Internet tɔʋŋi waa",
-          "okDesc1": "Ni zɔŋ la ni ka wɔlɔ ni tɔʋŋi waa.",
-          "okDesc2": "Ni ka kala n yɛnga kala baan wɔlɔ ni tuma ka zibliga yi ka kɔɔnɛ.",
-          "errTitle": "A tɔʋŋi maaŋa waa",
-          "errDesc1": "Ni zɔŋ la ni a tɔʋŋi maaŋa waa. Ka di ni zɔŋ ka nyɛɛni ni yɛnga ka kɔɔnɛ.",
-          "errDesc2": "Ni ka kala n yɛnga kala baan wɔlɔ ni tuma ka zibliga yi ka kɔɔnɛ.",
-          "upload": "Tuma",
-          "delete": "Tɔŋɔrɛ",
-          "cancel": "Jukela",
-          "uploadTheSelectedFiles": "Tuma ka biyɛnɛŋ yi zɔŋ"
-          },
-          "UploadPage2": {
-          "title": "Biyɛnɛŋ yi zɔŋ...",
-          "okDesc": "Tuma ka biyɛnɛŋ yi ka tɔŋɔrɛ ba ka biyɛnɛŋ yi baa ni zɔŋ tɔɔrɛ, n bʋ ya ni yaa la tɔnɔ ka la, ka di ni nyaaɣi yɛnga kala. Mba kala ni yaa fɛɛ la?",
-          "cancel": "Jukela",
-          "uploadFiles": "Tuma biyɛnɛŋ yi",
-          "uploadingTitle":"Ka la ni nyaaɣi yɛnga kala. Taa kɔn nɛɛma..."
-          },
-          "Screen3": {
-            "title1": "N-Naŋa AI yɔrɔŋa ka Internet Inclusiveness lɔɣɔli laŋŋa zɔɔni nɔ",
-            "description1": "TIBaLLi pɔjɛkt bɛ kala n yɔrɔŋa AI pɔjɛkt n tɔn zɔɔni yidii mɔgɔ nɔ aŋ n yidii sigi la. N tɔn na ɲɔnso kuma baarɛ baŋaŋnɛya ka kala sɔŋɔ nɛɛma AI ka nɔɔna jɛ sigi la, a yeɛrɛ ka Global South kala.",
-            "title2": "TIBaLLi Pɔjɛkt Baarɛ Baŋaŋnɛya",
-            "description2": "TIBaLLi pɔjɛkt baarɛ baŋaŋnɛya ka kuma kuma n baarɛ baŋaŋnɛya ka mɔyɔ fɛɛrɛ la, mɔgɔ nɔ boli nyɔgɔla zɔɔni ka la nɔ nɛɛma internet kaara ni. I kaara sɔŋɔ jɛ Global South kala, n kaara fɔtɔsɔ n yidii mɔgɔ nɔ la ka fɔkɔrɔrɔ kuma kuma sugu kaara yɔrɔ."
-            }
+    },
+    "RecordingOptions": {
+      "start": "Jilimi",
+      "save": "Huzu",
+      "record": "Lamba yɛnga",
+      "stop": "Kali",
+      "message": "Ka di ni yɛnga...",
+      "play": "Gba",
+      "skip": "Jukela sɔŋŋa",
+      "saveAndContinue": "Huzu kɔnte",
+      "finishAndSubmit": "Turu sɔŋŋa",
+      "search": "Lalim"
+    },
+    "PopUps": {
+      "msgSumbitTitle": "Turu sɔŋŋa kɔnte",
+      "msgSumbitDesc": "Ni ka bʋ mɔ yɛnga kala, n bʋ zɔɔ la nɔɔna yɛnga yi n tara. Fʋgalisi yɛnga yi kala, huzu ti n la tɔlga kɔnte yi",
+      "msgSumbitTitleError": "Lanbi saa ni ba ni ti ni tara",
+      "msgSumbitDescError": "Mba tara saa ni ba ni ti ni tara sabla yɛnga. Kʋntɛni kɔnte nɔɔna yi, yi ka kalasa, tɔn kʋntɛni tara.",
+      "msgSumbitTitleSuc": "Huzu tɔbʋ",
+      "msgSumbitDescSuc": "Ni zɔɔ la nɔɔna yɛnga yi n tara. Ni ka jumɔre la fɔɔ sukul la, ni tɔbʋ wuntɔ n bʋ ya ni yi, tab wuntɔ ni 'Upload Recordings' kɔn nɛɛma",
+      "msgSumbitTitleDel": "Jukela Sa'aka yɛnga yi",
+      "msgSumbitDescDel": "NIYI: Ni ka zama la Jukela sa'aka yɛnga yi tɔɔrɛ. Mu baga fa wɛɛ n'aa?",
+      "msgSumbitTitleUpload": "Sikula sukul la",
+      "msgSumbitDescUpload": "Ni ka tɔbʋɔ la nɔɔna yɛnga yi, ɔbi n tara yɛnga kala. Tɔbʋ tɔɔrɛ saa kala, ni ka yɛnga yi bɔbɔgɔ n tara kɔn nɛɛma",
+      "okay": "A",
+      "cancel": "Jukela",
+      "proceed": "Jukela",
+      "delete": "Jukela",
+      "returnBack": "Jukela"
+    },
+    "Screen2": {
+      "description1": "Zibliga yɛnga zɔŋɔɔ bi taa ka tiŋi daa kuri ni, ni ka tuma zibliga zɔɔŋ ni ka yɛnga saa tiŋŋi ni yaa",
+      "description2": "Ni ka guma zibliga zɔŋ ni ka tuma zibliga la nɔɔna yɛnga ka zɔɔŋ bʋ ka biyɛnɛŋ yʋɔ ka kɔɔnɛ.",
+      "recording": "Zibliga",
+      "recordedWord": "Zibliga kuri",
+      "delete": "Tɔŋɔrɛ",
+      "play": "Gba",
+      "uploadTheSelectedFiles": "Tuma ka biyɛnɛŋ yi zɔŋ"
+    },
+    "UploadPage1": {
+      "okTitle": "Internet tɔʋŋi waa",
+      "okDesc1": "Ni zɔŋ la ni ka wɔlɔ ni tɔʋŋi waa.",
+      "okDesc2": "Ni ka kala n yɛnga kala baan wɔlɔ ni tuma ka zibliga yi ka kɔɔnɛ.",
+      "errTitle": "A tɔʋŋi maaŋa waa",
+      "errDesc1": "Ni zɔŋ la ni a tɔʋŋi maaŋa waa. Ka di ni zɔŋ ka nyɛɛni ni yɛnga ka kɔɔnɛ.",
+      "errDesc2": "Ni ka kala n yɛnga kala baan wɔlɔ ni tuma ka zibliga yi ka kɔɔnɛ.",
+      "upload": "Tuma",
+      "delete": "Tɔŋɔrɛ",
+      "cancel": "Jukela",
+      "uploadTheSelectedFiles": "Tuma ka biyɛnɛŋ yi zɔŋ"
+    },
+    "UploadPage2": {
+      "title": "Biyɛnɛŋ yi zɔŋ...",
+      "okDesc": "Tuma ka biyɛnɛŋ yi ka tɔŋɔrɛ ba ka biyɛnɛŋ yi baa ni zɔŋ tɔɔrɛ, n bʋ ya ni yaa la tɔnɔ ka la, ka di ni nyaaɣi yɛnga kala. Mba kala ni yaa fɛɛ la?",
+      "cancel": "Jukela",
+      "uploadFiles": "Tuma biyɛnɛŋ yi",
+      "uploadingTitle": "Ka la ni nyaaɣi yɛnga kala. Taa kɔn nɛɛma..."
+    },
+    "Screen3": {
+      "title1": "N-Naŋa AI yɔrɔŋa ka Internet Inclusiveness lɔɣɔli laŋŋa zɔɔni nɔ",
+      "description1": "TIBaLLi pɔjɛkt bɛ kala n yɔrɔŋa AI pɔjɛkt n tɔn zɔɔni yidii mɔgɔ nɔ aŋ n yidii sigi la. N tɔn na ɲɔnso kuma baarɛ baŋaŋnɛya ka kala sɔŋɔ nɛɛma AI ka nɔɔna jɛ sigi la, a yeɛrɛ ka Global South kala.",
+      "title2": "TIBaLLi Pɔjɛkt Baarɛ Baŋaŋnɛya",
+      "description2": "TIBaLLi pɔjɛkt baarɛ baŋaŋnɛya ka kuma kuma n baarɛ baŋaŋnɛya ka mɔyɔ fɛɛrɛ la, mɔgɔ nɔ boli nyɔgɔla zɔɔni ka la nɔ nɛɛma internet kaara ni. I kaara sɔŋɔ jɛ Global South kala, n kaara fɔtɔsɔ n yidii mɔgɔ nɔ la ka fɔkɔrɔrɔ kuma kuma sugu kaara yɔrɔ."
+    }
   }
 }
-  
