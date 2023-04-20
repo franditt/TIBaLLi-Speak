@@ -140,12 +140,7 @@ const RecordingSection1Word = (props) => {
 
   async function handleSave(index) {
     checkSavePermission();
-    if (props.name === "" || props.gender === "") {
-      console.log("gender" + props.gender);
-      console.log(props.name);
-      changeModalVisibleEmptyFill(true);
-      return;
-    }
+
     if (recordings[index] == undefined) {
       changeModalVisibleEmptySubmit(true);
       return;
@@ -230,6 +225,10 @@ const RecordingSection1Word = (props) => {
   }
 
   async function startRecording() {
+    if (props.name === "" || props.gender === "") {
+      changeModalVisibleEmptyFill(true);
+      return;
+    }
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (permission.status === "granted") {

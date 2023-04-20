@@ -8,6 +8,7 @@ import { StyleSheet, Text, View, Modal } from "react-native";
 import { SubmitEmpty1Word } from "./Modals/SubmitEmpty1Word.js";
 import { SubmitCorrect1Word } from "./Modals/SubmitCorrect1Word.js";
 import { SubmitZeroSelection } from "./Modals/SubmitZeroSelection.js";
+import { FillEmptyWord } from "./Modals/FillEmptyWord.js";
 
 const RecordingSectionManyWord = (props) => {
   let [index, setIndex] = useState(0);
@@ -110,6 +111,19 @@ const RecordingSectionManyWord = (props) => {
     setischooseDataEmptySubmit(data);
     if (data == "Return") {
       changeModalVisibleEmptySubmit(false);
+    }
+  };
+  //Empty Data Modals------------------------------------------------------------------------
+  const [isModalVisibleEmptyFill, setisModalVisibleEmptyFill] = useState(false);
+
+  const changeModalVisibleEmptyFill = (bool) => {
+    setisModalVisibleEmptyFill(bool);
+  };
+
+  const setDataEmptyFill = (data) => {
+    setisModalVisibleEmptyFill(data);
+    if (data == "Return") {
+      changeModalVisibleEmptyFill(false);
     }
   };
 
@@ -276,14 +290,15 @@ const RecordingSectionManyWord = (props) => {
   }
 
   const handleSkip = (index) => {
+    let updatedRecordings = [...recordings];
+    setRecordings(updatedRecordings);
+
+    updatedRecordings[index] = { duration: 0, file: "empty", sound: "empty" };
     if (index + 1 == words[props.categoryID].length) {
       handleSubmit(index);
       return;
     }
     if (index + 1 != words[props.categoryID].length) setIndex(index + 1);
-    let updatedRecordings = [...recordings];
-    updatedRecordings[index] = { duration: 0, file: "empty", sound: "empty" };
-    setRecordings(updatedRecordings);
   };
 
   function countRecording() {
@@ -298,8 +313,6 @@ const RecordingSectionManyWord = (props) => {
 
   async function handleSubmit(index) {
     checkSavePermission();
-    console.log(recordings);
-
     setRecordings([...recordings]);
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
@@ -322,6 +335,8 @@ const RecordingSectionManyWord = (props) => {
   }
 
   async function handleSave(index) {
+    checkSavePermission();
+
     if (recordings[index] == undefined) {
       changeModalVisibleEmptySubmit();
       return;
@@ -332,6 +347,10 @@ const RecordingSectionManyWord = (props) => {
   }
 
   async function startRecording() {
+    if (props.name === "" || props.gender === "") {
+      changeModalVisibleEmptyFill(true);
+      return;
+    }
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (permission.status === "granted") {
@@ -533,11 +552,24 @@ const RecordingSectionManyWord = (props) => {
               onPress={() => handleSubmit(index)}
               style={[styles.buttonWrapperSubmit]}
             >
-              Finish and Submit
+              Save and Submit
             </FontAwesome.Button>
           </View>
         )}
       </View>
+      <Modal
+        transparent={true}
+        animationType="fade"
+        visible={isModalVisibleEmptyFill}
+        nRequestClose={() => changeModalVisibleEmptyFill(false)}
+      >
+        <FillEmptyWord
+          changeModalVisible={changeModalVisibleEmptyFill}
+          setData={setDataEmptyFill}
+          headerText="Please fill your details"
+          descriptionText="We're sorry, but your submission cannot be processed without filling your details. Please fill your details and try again."
+        />
+      </Modal>
       <Modal
         transparent={true}
         animationType="fade"

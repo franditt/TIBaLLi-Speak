@@ -45,11 +45,55 @@ const ProgressBarScreen = (props) => {
     }
   }
 
-  async function handleSubmit() {
+  /*async function handleSubmit() {
     setfirstScreen(false);
     setloadingBarScreen(true);
     checkSavePermission();
     props.checkBoxes.forEach(UploadData);
+  }*/
+
+  async function UploadData(index, i) {
+    await new Promise((resolve) => setTimeout(resolve, 2000 * i));
+    updateProgress((i + 1) / props.checkBoxes.length);
+    printDirectoryFiles("RecordingsTiballi");
+
+    const fileRef = ref(
+      storage,
+      `recordings/Category${props.dataArray[index].categoryID}/Word${props.dataArray[index].wordID}/${props.dataArray[index].fileName}`
+    );
+    const response = await fetch(props.dataArray[index].file);
+    const blob = await response.blob();
+
+    const metadata = {
+      customMetadata: {
+        author: props.dataArray[index].author,
+        gender: props.dataArray[index].gender,
+      },
+    };
+
+    return uploadBytes(fileRef, blob, metadata).then(() => {
+      return Promise.all([
+        deleteFromJSONFile("RecordingsPhone.json", props.dataArray[index].ID),
+        deleteFile(props.dataArray[index].fileName),
+      ]);
+    });
+  }
+
+  async function handleSubmit() {
+    setfirstScreen(false);
+    setloadingBarScreen(true);
+    checkSavePermission();
+
+    try {
+      await Promise.all(props.checkBoxes.map(UploadData));
+      setloadingBarScreen(false);
+      setsuccesfulScreen(true);
+    } catch (error) {
+      sethavingAnError(true);
+      console.log(error);
+      setloadingBarScreen(false);
+      setfailureScreen(true);
+    }
   }
 
   async function printDirectoryFiles(directoryName) {
@@ -66,11 +110,10 @@ const ProgressBarScreen = (props) => {
       const directoryContents = await FileSystem.readDirectoryAsync(
         directoryPath
       );
-      console.log(directoryContents);
     }
   }
 
-  async function UploadData(index, i) {
+  /*async function UploadData(index, i) {
     await new Promise((resolve) => setTimeout(resolve, 2000 * i));
     updateProgress((i + 1) / props.checkBoxes.length);
     printDirectoryFiles("RecordingsTiballi");
@@ -81,8 +124,7 @@ const ProgressBarScreen = (props) => {
     );
     const response = await fetch(props.dataArray[index].file);
     const blob = await response.blob();
-    console.log(props.dataArray[index].gender);
-    console.log(props.dataArray[index].author);
+
     const metadata = {
       customMetadata: {
         author: props.dataArray[index].author,
@@ -92,10 +134,13 @@ const ProgressBarScreen = (props) => {
 
     uploadBytes(fileRef, blob, metadata)
       .then(() => {
-        deleteFromJSONFile("RecordingsPhone.json", props.dataArray[index].ID);
-        deleteFile(props.dataArray[index].fileName);
-        setloadingBarScreen(false);
-        setsuccesfulScreen(true);
+        Promise.all([
+          deleteFromJSONFile("RecordingsPhone.json", props.dataArray[index].ID),
+          deleteFile(props.dataArray[index].fileName),
+        ]).then(() => {
+          setloadingBarScreen(false);
+          setsuccesfulScreen(true);
+        });
       })
       .catch((error) => {
         sethavingAnError(true);
@@ -103,7 +148,7 @@ const ProgressBarScreen = (props) => {
         setloadingBarScreen(false);
         setfailureScreen(true);
       });
-  }
+  }*/
 
   /*Usefull helpful function- DONT delete*/
   async function deleteFile(fileName) {
@@ -112,7 +157,7 @@ const ProgressBarScreen = (props) => {
     const { exists } = await FileSystem.getInfoAsync(filePath);
     if (exists) {
       await FileSystem.deleteAsync(filePath);
-      console.log(`Deleted file: ${fileName}`);
+      //      console.log(`Deleted file: ${fileName}`);
     } else {
       console.log(`File: ${fileName} does not exist`);
     }
