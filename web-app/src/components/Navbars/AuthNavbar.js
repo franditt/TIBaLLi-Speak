@@ -83,7 +83,7 @@ export default function Navbar(props) {
             <ul className="flex flex-col lg:flex-row list-none lg:ml-auto">
               <li className="flex items-center">
                 <a
-                  href="https://drive.google.com/file/d/1F_S6qYK-YEAldgLOHpd6FZlPd05wkpCN/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1XfdlAdz_hYUTAxK8-eVAs0Hv4lC9_9mv/view?usp=share_link"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

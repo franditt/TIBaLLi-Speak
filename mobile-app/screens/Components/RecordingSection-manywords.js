@@ -592,7 +592,7 @@ const RecordingSectionManyWord = (props) => {
         <SubmitZeroSelection
           changeModalVisible={changeModalVisibleZeroSubmit}
           setData={setDataZeroSubmit}
-          headerText="Empty Submitition"
+          headerText="Empty Submission"
           descriptionText="Cannot submit anything because no files have been recorded. Please select the category again and record some words and try again."
         />
       </Modal>

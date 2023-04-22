@@ -197,6 +197,13 @@ export default function Profile() {
     setShowEmptyFill(false);
   };
 
+  const [showEndModal, setShowEndModal] = useState(false);
+
+  const handleCloseEndModal = () => {
+    setIndex(0);
+    setShowEndModal(false);
+  };
+
   const [showEndSkipModal, setShowEndSkipModal] = useState(false);
 
   const handleCloseEndSkipModal = () => {
@@ -316,7 +323,7 @@ export default function Profile() {
                 let megethos = keys.length;
                 if (index === megethos - 1) {
                   // modal that all the recordings are uploaded
-                  setShowEndSkipModal(true);
+                  setShowEndModal(true);
                 } else {
                   setIndex(index + 1);
                 }
@@ -545,6 +552,27 @@ export default function Profile() {
                         <p>
                           Something went wrong during the upload process. Please
                           try again later.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {showEndModal && (
+                  <div id="myModal" className="modalSuc1Word">
+                    <div className="modalSuc1Word-content">
+                      <span className="close" onClick={handleCloseEndModal}>
+                        &times;
+                      </span>
+                      <div className="modalSuc1Word-header">
+                        <i className="fas fa-check-circle"></i>
+
+                        <h2>Congratulations!</h2>
+                      </div>
+                      <div className="modalSuc1Word-body">
+                        <p>
+                          You have submitted all the words in this selected
+                          category. You can record each word again, or you can
+                          choose another category to continue recording.
                         </p>
                       </div>
                     </div>
