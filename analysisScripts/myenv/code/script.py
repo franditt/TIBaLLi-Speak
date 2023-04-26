@@ -1,10 +1,21 @@
 import os,re, pickle
+import wave, sys
 from firebase_admin import credentials, storage, initialize_app
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
+from pydub import AudioSegment, silence
+from pydub.silence import split_on_silence
+from scipy.io import wavfile
+from pydub.utils import make_chunks
+from python_speech_features import mfcc
 
+
+
+
+
+#import soundfile as sf
 
 def extract_id_number(file_path):
     # Extract the category and word numbers from the file path
@@ -20,7 +31,7 @@ def extract_id_number(file_path):
         return None, category_number, word_number
 
 
-def graphs(data):
+def analize_graphs(data):
 
     # Create a pandas DataFrame
     df = pd.DataFrame(data)
@@ -47,14 +58,8 @@ def graphs(data):
 
     # Plot a countplot of the gender distribution
     sns.countplot(x="gender", data=metadata_df)
-    
-    category_chart = df['categoryID'].value_counts().plot(kind='bar')
-    plt.xlabel('Category ID')
-    plt.ylabel('Frequency')
-    plt.title('Category Frequencies')
-    plt.savefig('./figures/Category Frequencies.png')
     plt.clf()
-  
+
     # 4. Bar chart of word frequencies
     word_chart = df['wordID'].value_counts().plot(kind='bar')
     plt.xlabel('Word ID')
@@ -119,6 +124,189 @@ def download_files(bucket_name, folder_path):
     with open('metadata_list.pkl', 'wb') as f:
         pickle.dump(metadata_list, f)
 
+def waveVisualization(metadata):
+    # Create a list to hold the audio data
+    audio_data = []
+
+    # Loop through each metadata dictionary and load the audio file
+    for item in metadata:
+        file_name = item['filename']
+        file_name_path = "./downloaded_files/" + file_name
+
+        # Load the audio file using pydub
+        sound = AudioSegment.from_file(file_name_path)
+
+        # Convert the audio data to a numpy array
+        audio = sound.get_array_of_samples()
+        sr = sound.frame_rate
+
+        audio_data.append(audio)
+    
+    #print(audio_data)
+
+    # Create a DataFrame from the metadata and audio data
+    df = pd.DataFrame(metadata)
+    df['audio_data'] = audio_data
+
+    # Group the DataFrame by category and word ID
+    grouped = df.groupby(['categoryID', 'wordID'])
+
+    print(grouped)
+    '''
+    # Loop through each group and generate a wave visualization
+    for name, group in grouped:
+        plt.clf()
+        plt.figure()
+        for audio in group['audio_data']:
+            samples = audio.get_array_of_samples()
+            plt.plot(samples)
+        plt.title(f"{name[0]} - {name[1]}")
+        file_name = f"{name[0]}_{name[1]}.png"
+        file_path = os.path.join('./waveFigures', file_name)
+        plt.savefig(file_path)
+    '''
+
+# shows the sound waves
+def noice_reduction(sound,name):
+    
+    # Extract the audio data as a numpy array
+    audio_data = np.array(sound.get_array_of_samples())
+    sample_rate = sound.frame_rate
+
+    plt.clf()
+    
+    num_channels = sound.channels
+    sample_width = sound.sample_width
+    sample_rate = sound.frame_rate
+    audio_data = np.array(sound.get_array_of_samples())
+
+    # Calculate the number of frames
+    num_frames = len(audio_data) // (num_channels * sample_width)
+
+    # Convert the audio data to a numpy array
+    audio_data = np.frombuffer(audio_data, dtype=np.int16)
+
+    # Reshape the audio data into a two-dimensional array (one row per channel)
+    audio_data = audio_data.reshape(-1, num_channels)
+
+    # Split the audio file into segments using silence detection
+    chunks = split_on_silence(sound, min_silence_len=1000, silence_thresh=-40)
+
+    # Apply noise reduction to each chunk using the built-in filter function
+    for i, chunk in enumerate(chunks):
+        filtered_chunk = chunk.low_pass_filter(4000)
+        filtered_chunk = filtered_chunk.high_pass_filter(200)
+        chunks[i] = filtered_chunk
+
+    # Concatenate the filtered chunks back into a single audio file
+    filtered_sound = None
+    if chunks:
+        filtered_sound = chunks[0]
+        for chunk in chunks[1:]:
+            filtered_sound = filtered_sound + chunk
+
+    if filtered_sound is not None:
+        # Export the filtered sound to a new WAV file
+        filtered_sound.export("./modified_files/" + name + "_noice_red.wav", format="wav")
+    else:
+        sound.export("./modified_files/" + name + "_noice_red.wav", format="wav")
+        
+
+
+
+def visualization(sound,name):
+    
+    # Extract the audio data as a numpy array
+    audio_data = np.array(sound.get_array_of_samples())
+    sample_rate = sound.frame_rate
+
+    plt.clf()
+    # Plot the audio waveform
+    plt.plot(audio_data)
+    plt.savefig("./modified_graph_files/" + name + ".png")
+    plt.clf()  
+
+
+def equalization(path):
+    #Speech-specific equalization: There are specialized equalization algorithms designed specifically for speech that can automatically identify the frequencies to boost based on the characteristics of speech sounds. One such algorithm is the MEL frequency cepstral coefficients (MFCC) algorithm, which is commonly used in speech recognition applications.
+
+    audio_file = AudioSegment.from_file(path)
+
+    # Extract the audio data as a numpy array
+    audio_data = np.array(audio_file.get_array_of_samples())
+    sample_rate = audio_file.frame_rate
+    #The warning you received indicates that the length of the frames you are using for computing the MFCCs is longer than the size of the Fast Fourier Transform (FFT) used for spectral analysis. This means that some of the samples in each frame will be truncated, potentially losing some information.
+    #While this warning is not a critical issue, it may affect the accuracy of the MFCCs, particularly in the higher frequency range. To avoid this issue, you can increase the size of the FFT used in the mfcc function.
+    mfccs = mfcc(signal=audio_data, samplerate=audio_file.frame_rate, numcep=13, nfilt=26, nfft=2048)
+    mfcc_means = mfccs.mean(axis=0)
+    freq_bins = 700 * (10 ** (np.arange(1, 14) / 2595) - 1)
+    eq_curve = np.zeros((len(freq_bins),))
+    max_mfcc_idx = mfcc_means.argmax()
+    eq_curve[max_mfcc_idx] = 1.0
+
+    # Apply equalization curve using PyDub's Filter class
+    filtered_audio = audio_file.apply_filters(MFCCFilter(eq_curve))
+
+     # Return filtered audio as a numpy array
+    filtered_data = np.array(filtered_audio.get_array_of_samples())
+    return filtered_data, sample_rate
+
+def removeSilenceParts(audio,name):
+
+    start_trim = detect_leading_silence(audio)
+    end_trim = detect_leading_silence(audio.reverse())
+
+    duration = len(audio)    
+    trimmed_sound = audio[start_trim:duration-end_trim]
+    # Export the trimmed sound to a WAV file
+    
+    trimmed_sound.export("./modified_files/" + name + "_trimmed.wav", format="wav")
+
+def detect_leading_silence(sound, silence_threshold=-50.0, chunk_size=10):
+    '''
+    sound is a pydub.AudioSegment
+    silence_threshold in dB
+    chunk_size in ms
+
+    iterate over chunks until you find the first one with sound
+    '''
+    trim_ms = 0 # ms
+
+    assert chunk_size > 0 # to avoid infinite loop
+    
+    # Check the silence level of the audio before the first chunk
+    pre_chunk_silence = sound[:chunk_size].dBFS
+    if pre_chunk_silence >= silence_threshold:
+        return 0
+    
+    # Iterate over chunks until you find the first one with sound
+    while sound[trim_ms:trim_ms+chunk_size].dBFS < silence_threshold and trim_ms < len(sound):
+        trim_ms += chunk_size
+
+    return trim_ms
+
+
+def clean_audio_files(metadata):
+
+    directory = "./downloaded_files/"
+
+    for item in metadata: 
+        full_path = directory + item['filename']
+        file_name_with_extension = os.path.basename(full_path)
+        file_name_without_extension = os.path.splitext(file_name_with_extension)[0]  
+        sound = AudioSegment.from_file(full_path)
+        print(full_path)
+        visualization(sound,file_name_without_extension)
+
+        #waveVisualization(data)
+    
+        noice_reduction(sound,file_name_without_extension)
+        sound_noice_reduction = AudioSegment.from_file("./modified_files/" + file_name_without_extension + "_noice_red"+".wav")
+        visualization(sound_noice_reduction,file_name_without_extension + "_noice_red")
+        removeSilenceParts(sound_noice_reduction,file_name_without_extension)
+        sound_trimmed = AudioSegment.from_file("./modified_files/" + file_name_without_extension + "_trimmed"+".wav")
+        visualization(sound_trimmed,file_name_without_extension + "_trimmed")
+
 def main():
     print("Welcome to my program!")
 
@@ -128,8 +316,19 @@ def main():
     # Load the metadata list from file
     with open('metadata_list.pkl', 'rb') as f:
         data = pickle.load(f)
-    #print(new)
-    graphs(data)
+    #analize_graphs(data)
+    clean_audio_files(data)
+    
+
+
+
+    #equalization("output1.wav")
+  
+
+    
+
+   
+    
 
 
 if __name__ == "__main__":
