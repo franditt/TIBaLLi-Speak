@@ -5,13 +5,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
-from pydub import AudioSegment, silence
+from pydub import AudioSegment
 from pydub.silence import split_on_silence
-from scipy.io import wavfile
-from pydub.utils import make_chunks
 from python_speech_features import mfcc
-
-
+from pydub.effects import normalize
+import soundfile as sf
 
 
 
@@ -190,7 +188,7 @@ def noice_reduction(sound,name):
     audio_data = audio_data.reshape(-1, num_channels)
 
     # Split the audio file into segments using silence detection
-    chunks = split_on_silence(sound, min_silence_len=1000, silence_thresh=-40)
+    chunks = split_on_silence(sound, min_silence_len=10, silence_thresh=-30)
 
     # Apply noise reduction to each chunk using the built-in filter function
     for i, chunk in enumerate(chunks):
@@ -210,7 +208,14 @@ def noice_reduction(sound,name):
         filtered_sound.export("./modified_files/" + name + "_noice_red.wav", format="wav")
     else:
         sound.export("./modified_files/" + name + "_noice_red.wav", format="wav")
-        
+
+def compute_score(sound):
+    # This function should compute a score for the quality of the noise-reduced audio
+    # based on your specific use case
+    # Example: compute the signal-to-noise ratio (SNR) of the audio
+    snr = 10 * np.log10(np.sum(sound.get_array_of_samples()**2) / np.sum((sound - sound.dBFS)**2))
+    return snr
+
 
 
 
@@ -227,29 +232,16 @@ def visualization(sound,name):
     plt.clf()  
 
 
-def equalization(path):
-    #Speech-specific equalization: There are specialized equalization algorithms designed specifically for speech that can automatically identify the frequencies to boost based on the characteristics of speech sounds. One such algorithm is the MEL frequency cepstral coefficients (MFCC) algorithm, which is commonly used in speech recognition applications.
+def compression(audio,name):
+    # Define the compression ratio and threshold
+    compression_ratio = 4.0
+    compression_threshold = -20.0
 
-    audio_file = AudioSegment.from_file(path)
+    # Apply the compression
+    output_audio = audio.compress_dynamic_range(threshold=compression_threshold, ratio=compression_ratio)
 
-    # Extract the audio data as a numpy array
-    audio_data = np.array(audio_file.get_array_of_samples())
-    sample_rate = audio_file.frame_rate
-    #The warning you received indicates that the length of the frames you are using for computing the MFCCs is longer than the size of the Fast Fourier Transform (FFT) used for spectral analysis. This means that some of the samples in each frame will be truncated, potentially losing some information.
-    #While this warning is not a critical issue, it may affect the accuracy of the MFCCs, particularly in the higher frequency range. To avoid this issue, you can increase the size of the FFT used in the mfcc function.
-    mfccs = mfcc(signal=audio_data, samplerate=audio_file.frame_rate, numcep=13, nfilt=26, nfft=2048)
-    mfcc_means = mfccs.mean(axis=0)
-    freq_bins = 700 * (10 ** (np.arange(1, 14) / 2595) - 1)
-    eq_curve = np.zeros((len(freq_bins),))
-    max_mfcc_idx = mfcc_means.argmax()
-    eq_curve[max_mfcc_idx] = 1.0
-
-    # Apply equalization curve using PyDub's Filter class
-    filtered_audio = audio_file.apply_filters(MFCCFilter(eq_curve))
-
-     # Return filtered audio as a numpy array
-    filtered_data = np.array(filtered_audio.get_array_of_samples())
-    return filtered_data, sample_rate
+    # Save the output audio file
+    output_audio.export("./modified_files/" + name + "_compressed.wav", format="wav")
 
 def removeSilenceParts(audio,name):
 
@@ -263,13 +255,6 @@ def removeSilenceParts(audio,name):
     trimmed_sound.export("./modified_files/" + name + "_trimmed.wav", format="wav")
 
 def detect_leading_silence(sound, silence_threshold=-50.0, chunk_size=10):
-    '''
-    sound is a pydub.AudioSegment
-    silence_threshold in dB
-    chunk_size in ms
-
-    iterate over chunks until you find the first one with sound
-    '''
     trim_ms = 0 # ms
 
     assert chunk_size > 0 # to avoid infinite loop
@@ -285,14 +270,24 @@ def detect_leading_silence(sound, silence_threshold=-50.0, chunk_size=10):
 
     return trim_ms
 
+def normalization(audio,name):
+
+    normalized_audio = normalize(audio, headroom=1.0)
+
+    
+    normalized_audio.export("./modified_files/" + name + "_normalized.wav", format="wav")
 
 def clean_audio_files(metadata):
 
     directory = "./downloaded_files/"
-
+   # files = ["recIbPNwaF3b1VIfmyid.wav", "rechKEvDRtzg3FLWroSd.wav", "recikVCMz30HFFrM2wCp.wav", "recflWoIDBVFLNaFtGvL.wav" , "recIi4v1PwR2UugyOQju.wav", "rec9XAhnr8ovQcr9zB09.wav", "rec7BBoWq4JZTwgSvP1l.wav", "recqONJdsf47ATOLW8jp.wav", "recwWgbkrE817wkeK76Z.wav", "recjYctUqKPbsoAkeO2G.wav", "recVYMMQ5aLRx7Edfron.wav", "rec9iRTmzim0svNxEXDK.wav"]
+    files = ["recIbPNwaF3b1VIfmyid.wav"]
     for item in metadata: 
         full_path = directory + item['filename']
-        file_name_with_extension = os.path.basename(full_path)
+        if not os.path.exists(full_path):
+            print(f"File {full_path} does not exist. Skipping...")
+            continue
+        file_name_with_extension = os.path.basename(full_path)        
         file_name_without_extension = os.path.splitext(file_name_with_extension)[0]  
         sound = AudioSegment.from_file(full_path)
         print(full_path)
@@ -306,6 +301,24 @@ def clean_audio_files(metadata):
         removeSilenceParts(sound_noice_reduction,file_name_without_extension)
         sound_trimmed = AudioSegment.from_file("./modified_files/" + file_name_without_extension + "_trimmed"+".wav")
         visualization(sound_trimmed,file_name_without_extension + "_trimmed")
+        normalization(sound_trimmed, file_name_without_extension)
+        sound_normalized = AudioSegment.from_file("./modified_files/" + file_name_without_extension + "_normalized"+".wav")
+        visualization(sound_normalized,file_name_without_extension + "_normalized")
+        # Convert the audio to a numpy array
+     
+        audio_data, sample_rate = sf.read("./modified_files/" + file_name_without_extension + "_normalized"+".wav")
+
+        # Apply pre-emphasis filtering
+        preemph = 0.97
+        preemphasized_signal = np.append(audio_data[0], audio_data[1:] - preemph * audio_data[:-1])
+
+        # Compute the MFCC features
+        nfft = 2048  # Increase the value of nfft
+        mfcc_features = mfcc(preemphasized_signal, sample_rate, numcep=13, nfft=nfft)
+
+        # Print the shape of the MFCC feature matrix
+        print("heyyy")
+        print(mfcc_features.shape)
 
 def main():
     print("Welcome to my program!")
