@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
@@ -12,6 +12,8 @@ import RadioGroup from "react-native-radio-buttons-group";
 import RecordingSection from "./Components/RecordingSection-1word";
 import RecordingSectionCategory from "./Components/RecordingSection-manywords";
 import { CategoryModal } from "./Components/Modals/ChangeCategoryModal.js";
+import * as FileSystem from "expo-file-system";
+
 let selectedOptionRadioButton = "one-word";
 const categoryData = require("../assets/categoryData.json");
 const wordsData = require("../assets/wordsData.json");
@@ -157,6 +159,42 @@ const DropdownComponent = () => {
   const setSubmitedWord = (option) => {
     recordedWord = false;
   };
+
+  useEffect(() => {
+    async function getNicknameFromJSON() {
+      const path = `${FileSystem.documentDirectory}RecordingsTiballi/UserName.json`;
+      let isFileExists = false;
+
+      try {
+        const info = await FileSystem.getInfoAsync(path);
+        isFileExists = info.exists;
+      } catch (error) {
+        console.log(error);
+      }
+
+      if (isFileExists) {
+        try {
+          const fileData = await FileSystem.readAsStringAsync(path);
+          const fileContents = JSON.parse(fileData);
+          if (fileContents.hasOwnProperty("nickname")) {
+            setName(fileContents["nickname"]);
+          }
+          if (fileContents.hasOwnProperty("gender")) {
+            const newRadioButtonsGender = radioButtonsGender.map((button) =>
+              button.value === fileContents["gender"]
+                ? { ...button, selected: true }
+                : { ...button, selected: false }
+            );
+            setRadioButtonsGender(newRadioButtonsGender);
+          }
+        } catch (error) {
+          console.log(error);
+        }
+      }
+    }
+
+    getNicknameFromJSON();
+  }, []);
 
   return (
     <ScrollView>

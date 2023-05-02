@@ -138,6 +138,55 @@ const RecordingSection1Word = (props) => {
     });
   }
 
+  async function updateJSONFileDetails(fileName) {
+    const path = `${FileSystem.documentDirectory}${
+      "RecordingsTiballi/" + fileName
+    }`;
+    let isFileExists = false;
+
+    try {
+      const info = await FileSystem.getInfoAsync(path);
+      isFileExists = info.exists;
+    } catch (error) {
+      console.log(error);
+    }
+
+    if (!isFileExists) {
+      try {
+        await FileSystem.writeAsStringAsync(path, JSON.stringify({}), {
+          encoding: FileSystem.EncodingType.UTF8,
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    let fileContents = {};
+    const fileData = await FileSystem.readAsStringAsync(path);
+    if (fileData) {
+      fileContents = JSON.parse(fileData);
+    }
+
+    // check if the nickname key exists and update its value if it does
+    if (fileContents.hasOwnProperty("nickname")) {
+      fileContents["nickname"] = props.name;
+    } else {
+      // create the nickname key if it doesn't exist
+      fileContents["nickname"] = props.name;
+    }
+
+    // check if the gender key exists and update its value if it does
+    if (fileContents.hasOwnProperty("gender")) {
+      fileContents["gender"] = props.gender;
+    } else {
+      // create the gender key if it doesn't exist
+      fileContents["gender"] = props.gender;
+    }
+
+    await FileSystem.writeAsStringAsync(path, JSON.stringify(fileContents), {
+      encoding: FileSystem.EncodingType.UTF8,
+    });
+  }
+
   async function handleSave(index) {
     checkSavePermission();
 
@@ -148,6 +197,7 @@ const RecordingSection1Word = (props) => {
     setRecordings([...recordings]);
     saveRecordingsPhone("RecordingsTiballi");
     updateJSONFile("RecordingsPhone.json");
+    updateJSONFileDetails("UserName.json");
     //printDirectoryFiles("RecordingsTiballi");
     //readJSONFile("RecordingsPhone.json");
     setRecordings([]);
