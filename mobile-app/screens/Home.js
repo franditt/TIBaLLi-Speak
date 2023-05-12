@@ -181,7 +181,7 @@ const DropdownComponent = () => {
           }
           if (fileContents.hasOwnProperty("gender")) {
             const newRadioButtonsGender = radioButtonsGender.map((button) =>
-              button.value === fileContents["gender"]
+              button.label === fileContents["gender"]
                 ? { ...button, selected: true }
                 : { ...button, selected: false }
             );
@@ -192,7 +192,6 @@ const DropdownComponent = () => {
         }
       }
     }
-
     getNicknameFromJSON();
   }, []);
   return (

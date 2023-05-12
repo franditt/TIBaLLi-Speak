@@ -204,6 +204,30 @@ const RecordingSection1Word = (props) => {
     //modal for congrats
     changeModalVisibleCorrectSubmit(true);
   }
+  readJSONFile("UserName.json");
+
+  async function deleteJSONFileContents(fileName) {
+    const path = `${FileSystem.documentDirectory}${
+      "RecordingsTiballi/" + fileName
+    }`;
+
+    try {
+      const info = await FileSystem.getInfoAsync(path);
+      if (!info.exists) {
+        console.log("The file does not exist");
+        return;
+      }
+    } catch (error) {
+      console.log(error);
+    }
+
+    try {
+      await FileSystem.writeAsStringAsync(path, "{}");
+      console.log(`All data deleted from ${fileName}`);
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
   /*Usefull helpful function- DONT delete*/
   async function readJSONFile(fileName) {
@@ -226,6 +250,7 @@ const RecordingSection1Word = (props) => {
       const fileData = await FileSystem.readAsStringAsync(path);
       if (fileData) {
         fileContents = JSON.parse(fileData);
+        console.log(fileContents);
       }
     } catch (error) {
       console.log(error);
