@@ -195,7 +195,6 @@ const DropdownComponent = () => {
 
     getNicknameFromJSON();
   }, []);
-
   return (
     <ScrollView>
       <View
@@ -377,7 +376,13 @@ const DropdownComponent = () => {
               wordID={valueDropdown2}
               setSubmitedWord={setSubmitedWord}
               name={name}
-              gender={selectedGenderRadioButton}
+              gender={
+                radioButtonsGender[0].selected
+                  ? "Male"
+                  : radioButtonsGender[1].selected
+                  ? "Female"
+                  : ""
+              }
             />
           </View>
         )}
@@ -425,7 +430,13 @@ const DropdownComponent = () => {
               setRecorded={setRecorded}
               setSubmitedWord={setSubmitedWord}
               name={name}
-              gender={selectedGenderRadioButton}
+              gender={
+                radioButtonsGender[0].selected
+                  ? "Male"
+                  : radioButtonsGender[1].selected
+                  ? "Female"
+                  : ""
+              }
             />
           </View>
         )}

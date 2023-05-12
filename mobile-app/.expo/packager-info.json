@@ -1,9 +1,9 @@
 {
   "expoServerPort": null,
-  "packagerPort": 19000,
-  "expoServerNgrokUrl": "https://d7-th6.anonymous.mobile-app.exp.direct",
-  "packagerNgrokUrl": "https://d7-th6.anonymous.mobile-app.exp.direct",
-  "ngrokPid": 3984,
+  "packagerPort": null,
+  "expoServerNgrokUrl": null,
+  "packagerNgrokUrl": null,
+  "ngrokPid": null,
   "packagerPid": null,
   "webpackServerPort": null
 }
