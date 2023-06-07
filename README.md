@@ -10,8 +10,7 @@ This project is part of my master's thesis and seeks to develop a crowdsourcing 
 - [Installation and Setup](#installation-and-setup)
   - [Mobile App Installation](#mobile-app-installation)
   - [Web App Installation](#web-app-installation)
-  - [Real-time changes through users' device](#real-time-changes-through-users'-device)
-- [Usage](#usage)
+  - [Real Time changes through users' device](#real-time-changes-through-users-device)
 - [Contribution](#contribution)
 - [License](#license)
 
@@ -34,10 +33,21 @@ Before you proceed with the installation and setup, make sure you have the follo
 - Git: Download and install Git
 
 ### Mobile App Installation
-1. Clone the GitHub repository for the mobile app.
-2. Navigate to the project directory.
-3. Install the project dependencies using `npm install`.
-4. Start the development server using `expo start`.
+1. Clone the GitHub repository by running the following command in your terminal or command prompt:
+
+   git clone https://github.com/AntriaPan/TIBaLLi-project-voice-services.git
+   
+2. Navigate to the project directory:
+  
+  cd mobile-app
+  
+3. Install project dependencies by running the following command:
+
+  npm install
+
+4. Start the development server:
+
+  expo start
 
 ### Web App Installation
 1. Clone the GitHub repository by running the following command in your terminal or command prompt:
@@ -62,7 +72,7 @@ Before you proceed with the installation and setup, make sure you have the follo
 
 This will load the web app in your browser, and you can now explore its features and functionalities.
 
-### Real-time changes through users' device
+### Real Time changes through users' device
 Connect your physical device or start an emulator to run the app:
   - For Android:
   Connect your Android device via USB and make sure USB debugging is enabled in the device settings.
@@ -77,25 +87,9 @@ For iOS, run the following command:
   npx react-native run-ios
 
 These commands will build the app and launch it on your connected device or emulator.
-  
-## Usage
-Here, you can provide any specific instructions or guidelines on how to use your app. You can include details on the app's functionalities, user interface, and any other relevant information that would help users understand how to interact with the app effectively.
 
 ## Contribution
 Contributions to this project are welcome. If you encounter any issues, have suggestions, or would like to contribute to the development of the app, please feel free to submit a pull request or open an issue on GitHub.
 
 ## License
 This project is licensed under the [MIT License](LICENSE).
-
-The React and Tailwind CSS-built web app complements the mobile app by providing a web-based platform for users to access and contribute to the crowdsourcing effort. From their web browsers, users can record their accents and submit Dagbani word recordings.
-
-## Installation and Setup
-To set up and run the mobile app and web app locally, follow the instructions below:
-
-### Mobile App Installation
-
-
-
-### Web App Installation
-
-
