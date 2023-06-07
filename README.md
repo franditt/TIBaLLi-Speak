@@ -10,11 +10,11 @@ This project is part of my master's thesis and seeks to develop a crowdsourcing 
 - [Installation and Setup](#installation-and-setup)
   - [Mobile App Installation](#mobile-app-installation)
   - [Web App Installation](#web-app-installation)
-  - [Real Time changes through users' device](#real-time-changes-through-users-device)
- - [Updating Data on the Hosted Website](#updating-data-on-the-hosted-website)
+  - [Real-Time Changes through Users' Devices](#real-time-changes-through-users-devices)
+- [Updating Data on the Hosted Website](#updating-data-on-the-hosted-website)
   - [Prerequisites](#prerequisites)
   - [Steps to Update Data](#steps-to-update-data)
-  - [Updating Data via Terminal Commands and Deploying to Firebase Hosting](#updating-data-via-terminal-commands-and-eploying-to-firebase-hosting)
+  - [Updating Data via Terminal Commands and Deploying to Firebase Hosting](#updating-data-via-terminal-commands-and-deploying-to-firebase-hosting)
 - [Contribution](#contribution)
 - [License](#license)
 
@@ -24,7 +24,7 @@ The crowdsourcing app permits users to record themselves pronouncing Dagbani wor
 There are two components to this project: a mobile app and a web app.
 
 ### Mobile App
-The mobile application is developed with React Native and Expo. It offers an intuitive interface for capturing and submitting audio samples of Dagbani words. Utilising the capabilities of mobile devices, the application ensures high-quality recordings.
+The mobile application is developed with React Native and Expo. It offers an intuitive interface for capturing and submitting audio samples of Dagbani words. Utilizing the capabilities of mobile devices, the application ensures high-quality recordings.
 
 ### Web App
 The web app, created using React and Tailwind CSS, complements the mobile app by offering a web-based platform for users to access and contribute to the crowdsourcing effort. Users can record their voices and submit Dagbani word recordings directly from their web browsers.
@@ -35,6 +35,7 @@ Before you proceed with the installation and setup, make sure you have the follo
 - Node.js: Download and install Node.js (version 14.0.0 or higher)
 - NPM: NPM is typically installed along with Node.js, but make sure you have a compatible version (version 6.0.0 or higher)
 - Git: Download and install Git
+
 
 ### Mobile App Installation
 1. Clone the GitHub repository by running the following command in your terminal or command prompt:
