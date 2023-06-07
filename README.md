@@ -114,8 +114,6 @@ Before updating data on the hosted website, make sure you have the following:
 
 5. Save the changes within the Firestore console.
 
-   Depending on the Firestore security rules you've set, you may need appropriate permissions to save changes.
-
    Upon saving the changes, the data on the hosted website will be automatically updated to reflect the modifications made in the Firestore database.
 
 ### Updating Data via Terminal Commands and Deploying to Firebase Hosting
