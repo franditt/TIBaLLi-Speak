@@ -1,6 +1,6 @@
-# Crowdsourcing App for Dagbani Language Training
+# Crowdsourcing App for Voice Data Collection
 
-This project is part of my master's thesis and seeks to develop a crowdsourcing app for gathering Dagbani language word recordings. The collected recordings will serve as a knowledge base for training a machine learning programme with the end aim of creating a voice-to-text model.
+The collected recordings will serve as a knowledge base for training a machine learning programme with the end aim of creating a voice-to-text model.
 
 ## Table of Contents
 
@@ -19,15 +19,15 @@ This project is part of my master's thesis and seeks to develop a crowdsourcing 
 - [License](#license)
 
 ## Project Overview
-The crowdsourcing app permits users to record themselves pronouncing Dagbani words. These recordings will serve as valuable training data for a machine learning model that will accurately convert Dagbani speech to text.
+The crowdsourcing app permits users to record themselves pronouncing local language words. These recordings will serve as valuable training data for a machine learning model that will accurately convert local language speech to text.
 
 There are two components to this project: a mobile app and a web app.
 
 ### Mobile App
-The mobile application is developed with React Native and Expo. It offers an intuitive interface for capturing and submitting audio samples of Dagbani words. Utilizing the capabilities of mobile devices, the application ensures high-quality recordings.
+The mobile application is developed with React Native and Expo. It offers an intuitive interface for capturing and submitting audio samples of local language words. Utilizing the capabilities of mobile devices, the application ensures high-quality recordings.
 
 ### Web App
-The web app, created using React and Tailwind CSS, complements the mobile app by offering a web-based platform for users to access and contribute to the crowdsourcing effort. Users can record their voices and submit Dagbani word recordings directly from their web browsers.
+The web app, created using React and Tailwind CSS, complements the mobile app by offering a web-based platform for users to access and contribute to the crowdsourcing effort. Users can record their voices and submit local language word recordings directly from their web browsers.
 
 ## Installation and Setup
 Before you proceed with the installation and setup, make sure you have the following software and tools installed on your system:
@@ -40,7 +40,7 @@ Before you proceed with the installation and setup, make sure you have the follo
 ### Mobile App Installation
 1. Clone the GitHub repository by running the following command in your terminal or command prompt:
 
-   git clone https://github.com/AntriaPan/TIBaLLi-project-voice-services.git
+   git clone https://github.com/franditt/TIBaLLi-Speak.git
    
 2. Navigate to the project directory:
   
@@ -57,7 +57,7 @@ Before you proceed with the installation and setup, make sure you have the follo
 ### Web App Installation
 1. Clone the GitHub repository by running the following command in your terminal or command prompt:
 
-   git clone https://github.com/AntriaPan/TIBaLLi-project-voice-services.git
+   git clone https://github.com/franditt/TIBaLLi-Speak.git
    
 2. Navigate to the project directory:
   
